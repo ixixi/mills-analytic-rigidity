@@ -1,5 +1,7 @@
 # Analytic rigidity of sets of prime-representing constants
 
+[Preprint (PDF)](paper/main.pdf) · [LaTeX source](paper/main.tex)
+
 Lean 4 formalization accompanying the [preprint](https://doi.org/10.5281/zenodo.25547180) by [Yuri Odagiri](https://orcid.org/0009-0001-2250-1784), 23 December 2026.
 
 For a real base $c>1$, write $W_c$ for the set of real $x>1$ for which $\lfloor x^{c^n}\rfloor$ is prime for every positive integer $n$. We ask which real-analytic operations preserve these tests for every input.
