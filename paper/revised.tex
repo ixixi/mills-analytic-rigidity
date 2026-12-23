@@ -27,7 +27,7 @@
 \maketitle
 \vspace{-1.3em}
 \begin{abstract}
-For $c>1$ let $W_c$ be the set of $x>1$ for which $\fl{x^{c^n}}$ is prime at every positive integer $n$. We classify real-analytic functions on $(1,\infty)^r$ that send $\prod_i W_{c_i}$ into $W_d$, for arbitrary real $c_i,d>1$. A nonconstant function has this property precisely when it is $x_i^{c_i^k}$ for one coordinate $i$ and integers $s,k$ with $d=c_i^s$, $s\ge1$ and $s+k\ge1$. Thus the output reads the input levels $sj+k$. For $c=d=3$ the only nonconstant maps are the iterates of cubing, including the identity. Two successive prime counts force the levels to align. For bases close to one, we construct a branching tree by weighting rejected parents by $p^{-s}$. This converts a mean-square estimate for primes in short intervals into a uniform lower bound on the number of surviving children. Lean verifies the classification for $c_i>2$ and reduces the full range to the mean-value theorem of Cully-Hugill and Dudek.
+For $c>1$ let $W_c$ be the set of $x>1$ for which $\fl{x^{c^n}}$ is prime at every positive integer $n$. We classify real-analytic functions on $(1,\infty)^r$ that send $\prod_i W_{c_i}$ into $W_d$, for arbitrary real $c_i,d>1$. A nonconstant function has this property precisely when it is $x_i^{c_i^k}$ for one coordinate $i$ and integers $s,k$ with $d=c_i^s$, $s\ge1$ and $s+k\ge1$. Thus the output reads the input levels $sj+k$. For $c=d=3$ the only nonconstant maps are the iterates of cubing, including the identity. On a connected open domain, testing only a product of selected paths still forces the same power law, but the first index $s+k$ can be nonpositive. Two successive prime counts force the levels to align. For bases close to one, we construct a branching tree by weighting rejected parents by $p^{-\sigma}$ with $0<\sigma<1$. This converts a mean-square estimate for primes in short intervals into a uniform lower bound on the number of surviving children. Lean verifies the classification for $c_i>2$ and reduces the full range to the mean-value theorem of Cully-Hugill and Dudek.
 \end{abstract}
 \section{A classification by levels}
 Write $\PP$ for the set of primes and $\pi(x)=\#\{p\in\PP:p\le x\}$. All logarithms without a subscript are natural. Test indices are positive integers.
@@ -62,13 +62,13 @@ Indeed, $c_1=d=3$ forces $s=1$ and $k\ge0$ in the nonconstant case. More general
 For example, the cube root maps $W_3$ into $W_9$, with indices $2j-1$, but fails as a self-map of $W_3$. Between $W_2$ and $W_3$ in either direction every such map is constant. Neither addition nor multiplication sends all of $W_{c_1}\times W_{c_2}$ into $W_d$. This leaves open what happens at an individual input point.
 
 \paragraph{How the proof works.}
-The number-theoretic input is a tree of primes with many children per parent. We first prove a criterion valid for every collection of bases with such trees (Theorem~\ref{criterion}). On a small interval around a regular point, an output level lying well inside a gap between successive input levels would require two prime counts. Their product is too small to cover the children of the input interval. This forces the output levels to follow an arithmetic progression of input levels. To determine its first permissible index we return to the entire input set.
-For $c$ close to one the interval for a parent $p$ has length of order $p^{c-1}$. Even a small exceptional set could contain all the children of an individual parent. In Section~\ref{extension} we bound the total weight of parents lost at any depth. Theorem~\ref{prune} shows that any fixed power saving in the dyadic count of poor parents suffices. Lemma~\ref{variance} obtains this saving from a mean square. Section~\ref{formal} gives two alternative arithmetic arguments and specifies which estimates enter the Lean proofs.
+The proof separates two questions. How few inputs suffice to identify a power map, and which powers preserve all the tests? Theorem~\ref{local} identifies the map on a connected open domain from a product of paths through prime trees. For this step the number of children at $p$ need only exceed $p^{c-1}/(\log p)^2$ by a factor tending to infinity. On a small interval around a regular point, an output level lying well inside a gap between successive input levels would require two prime counts. Their product is too small to cover the children of the input interval. This forces the output levels to follow an arithmetic progression of input levels. To determine its first permissible index we return to the entire input set (Theorem~\ref{criterion}).
+For $c$ close to one the interval for a parent $p$ has length of order $p^{c-1}$. Even a small exceptional set could contain all the children of an individual parent. In Section~\ref{extension} we bound the total weight of parents lost at any depth. Theorem~\ref{prune} shows that any fixed power saving in the dyadic count of poor parents suffices. Lemma~\ref{variance} obtains this saving from a mean square. Sections~\ref{extension} and~\ref{formal} also give alternative arithmetic arguments. The last section identifies the estimates used in Lean.
 
 \paragraph{Related work.}
 Mills \cite{Mills} established the existence of a point in $W_3$ (see also \cite[(1)]{Mat}). Matom\"aki \cite[Theorem 3 and Corollary 4]{Mat} obtains continuum many constants for exponent ratios at least $2$, in particular for base $2$. Saito \cite[Theorem 1.2 and Lemma 4.1]{Saito} proves full Hausdorff dimension for bounded sequences of successive exponent ratios at least $2$. The branching in that proof already suffices for the classification when all $c_i\ge2$. Saito and Takeda \cite[Theorems 1.2 and 1.3]{ST} prove topological and algebraic independence results under different hypotheses on the ratios. In their topological theorem the ratios after the first are integers at least $2$ and at least $3$ infinitely often. These hypotheses exclude the constant ratio $2$. J\"arviniemi \cite[Theorem 1.3]{Jar} proves existence for every fixed $c\ge20/11$. A preprint of Ashtekar and Kapre \cite[Theorem 1 and Lemma 2]{AK} asserts that $W_c$ is unbounded and has a least element for $c>4/3$. Their construction controls the total number of reachable primes in a band. Such a count can be concentrated among a few parents and by itself gives no uniform lower bound on the number of children of each retained parent.
 
-A related rigidity question concerns analytic maps between compact Cantor sets. Hochman \cite[Theorem 1.1]{Hochman} proves countability for analytic maps \emph{onto} a prescribed Cantor set. His earlier results \cite[Theorems 1 and 2]{Sym} concern closed sets invariant under multiplication modulo one. Here the sets are unbounded, the hypothesis is inclusion, and the conclusion specifies every map. The arithmetic information comes from the spacing of the tests in logarithmic coordinates. We choose one point per child and count the children directly. The argument uses no measure formula or Fourier decay estimate.
+A related rigidity question concerns analytic maps between compact Cantor sets. Hochman \cite[Theorem 1.1]{Hochman} proves countability for analytic maps \emph{onto} a prescribed Cantor set. His Corollary~1.2 also treats maps that are relatively open off a finite set. His earlier results \cite[Theorems 1 and 2]{Sym} concern closed sets invariant under multiplication modulo one. Here the sets are unbounded, we require only inclusion, and the conclusion specifies every map. The arithmetic information comes from the spacing of the tests in logarithmic coordinates. We choose one point per child and count the children directly. The argument uses no measure formula or Fourier decay estimate.
 
 \section{A test set of inputs}
 \begin{definition}\label{tree}
@@ -77,24 +77,30 @@ Say that $c>1$ admits a prime tree if there is a nonempty set $G\subseteq\PP$ an
  p^c\le q,\qquad q+1<(p+1)^c &\qquad(q\in S_p),\label{edge}\\
  |S_p|\ge2,\qquad p^{c-1}&\le B\log p\,|S_p|.\label{lower}
 \end{align}
+A \emph{weak prime tree} satisfies \eqref{edge}, $|S_p|\ge2$, and
+\begin{equation}\label{weak}
+ \frac{|S_p|(\log p)^2}{p^{c-1}}\longrightarrow\infty
+ \qquad(p\to\infty,\ p\in G).
+\end{equation}
 \end{definition}
 One may take the union of the labels of a rooted tree and, for each label, choose the children of any one occurrence.
 
 For $c\ge2$ one can use \cite[Lemma~4.1]{Saito} with constant ratios $c$. Its conditions (B1), (B2) and (B4) supply $\gg_c p^{c-1}/\log p$ children, allowing equality at the right endpoint of \eqref{edge}. Removing at most one such child per vertex and starting high enough gives the strict inequality. We give an argument covering all $c>1$ in Section~\ref{extension}.
 
-For the classification argument only Definition~\ref{tree} is needed as the lower-bound input.
+The distinction between \eqref{lower} and \eqref{weak} comes from the two prime counts in Section~3. We isolate the property of the paths used there.
 Put $L_c=\log W_c$, so that $u\in L_c$ precisely when $u>0$ and
 $\fl{\exp(c^nu)}$ is prime for all $n\ge1$.
 
-\begin{lemma}\label{paths}
-If $c$ admits a prime tree, there is a nonempty $E\subseteq L_c$ without isolated points and a constant $B'>0$ with the following property. Given $u\in E$ and $n\ge1$, put $m=c^n$, $P=mu$ and $R=cP$.
-There are at least $e^{R-P}/(B'P)$ distinct primes $q$ represented by points $y_q\in E$ satisfying
+Call a nonempty $E\subseteq L_c$ a \emph{test set} if for each $u\in E$ and $D_0>0$ the following holds for all sufficiently large $n$. Write $m=c^n$, $P=mu$ and $R=cP$. There is a finite set $S$ of at least two primes with $|S|\ge D_0 e^{R-P}/P^2$ and representatives $y_q\in E$ satisfying
 \begin{equation}\label{represent}
- |m(y_q-u)|\le 2e^{-P},\qquad \fl{\exp(cm y_q)}=q.
+ |m(y_q-u)|\le 2e^{-P},\qquad \fl{\exp(cm y_q)}=q\quad(q\in S).
 \end{equation}
+
+\begin{lemma}\label{paths}
+Every test set has no isolated points. The paths of a weak prime tree give a test set. Under \eqref{lower} one can take $|S|\ge e^{R-P}/(B'P)$ for every $n\ge1$, with $B'$ independent of the path.
 \end{lemma}
 \begin{proof}
-Fix a root $p_0\in G$ at an auxiliary level zero. A path is a sequence starting at $p_0$ with $p_{n+1}\in S_{p_n}$ for every $n\ge0$. A label $p$ at level $n$ determines the closed interval
+By \eqref{represent}, at least one of two distinct representatives differs from $u$, and the distance tends to zero. For the construction, allow any root $p_0\in G$ at an auxiliary level zero. A path is a sequence starting at $p_0$ with $p_{n+1}\in S_{p_n}$ for every $n\ge0$. A label $p$ at level $n$ determines the closed interval
 \[
  J_{n,p}=c^{-n}[\log p,\log(p+1)].
 \]
@@ -102,25 +108,25 @@ The child interval is nested with strictly smaller right endpoint. The lengths a
 
 For $u$ on a path and $p=\fl{e^P}$, any child may be continued indefinitely, giving a point $y_q$ in the same parent. Then
 $|m(y_q-u)|\le\log(1+1/p)\le 1/p\le 2e^{-P}$.
-At least two children give distinct points. Taking $n$ arbitrarily large proves the accumulation assertion. Finally $\log p\le P\le \log p+1$, so \eqref{lower} gives the claimed count, for example with $B'=e^cB$.
+Take $S=S_p$. Since $\log p\le P\le\log p+1$ and $p\to\infty$, condition \eqref{weak} gives $P^2|S|e^{P-R}\to\infty$. Under \eqref{lower} the same comparison gives the stated bound with $B'=e^cB$.
 \end{proof}
 
 \section{Excluding intermediate output levels}
 \begin{lemma}\label{align}
-Let $E$ be as in Lemma~\ref{paths}, $d>1$, and $U\subset(0,\infty)$ an open interval. Suppose $g\in C^1(U)$ satisfies $g(E\cap U)\subseteq L_d$. Fix $u\in E\cap U$ with $g'(u)\ne0$. Set $v=g(u)$. For every $\delta>0$, for all sufficiently large $n$ there is no $j\ge1$ satisfying
+Let $E$ be a test set for $c>1$, $d>1$, and $U\subset(0,\infty)$ an open interval. Suppose $g(E\cap U)\subseteq L_d$ and $g$ is bi-Lipschitz on a neighborhood of $u\in E\cap U$. Set $v=g(u)$. For every $\delta>0$, for all sufficiently large $n$ there is no $j\ge1$ satisfying
 \begin{equation}\label{middle}
  P+\delta P\le Q\le R-\delta P,\qquad
  P=c^n u,\quad Q=d^j v,\quad R=cP.
 \end{equation}
 \end{lemma}
 \begin{proof}
-Fix $u,g,c,d,\delta$ and the tree. The implied constants below are independent of $n$ and $j$. Since $g'$ is continuous and nonzero at $u$, the mean value theorem gives a neighborhood $V\subset U$ of $u$ and constants $0<\lambda\le M$ with
+Fix $u,g,c,d,\delta$. The implied constants below are independent of $n,j$ and the multiplier $D_0$ in the test set condition. By hypothesis there are a neighborhood $V\subset U$ of $u$ and constants $0<\lambda\le M$ with
 \[
  \lambda|y-y'|\le |g(y)-g(y')|\le M|y-y'| \qquad (y,y'\in E\cap V).
 \]
-This holds for either sign of $g'(u)$. Suppose \eqref{middle} holds and put $m=c^n$, $D=d^j$. Since $v>0$ and $P\le Q\le cP$, we have $u/v\le D/m\le cu/v$.
+Suppose \eqref{middle} holds and put $m=c^n$, $D=d^j$. Since $v>0$ and $P\le Q\le cP$, we have $u/v\le D/m\le cu/v$.
 
-Choose a finite set $S$ of primes $q$ and one representative $y_q$ per prime as in Lemma~\ref{paths}, with $|S|\ge e^{R-P}/(B'P)$. By \eqref{represent}, all $y_q$ belong to $V$ for large $n$. Put
+Fix $D_0>0$. For large $n$ take $S$ and representatives as in \eqref{represent}, with $|S|\ge D_0 e^{R-P}/P^2$. By \eqref{represent}, all $y_q$ belong to $V$ for large $n$. Put
 \[
  a_q=Dg(y_q),\qquad b_q=cm y_q.
 \]
@@ -145,12 +151,12 @@ $|e^{b_q}-e^{b_{q'}}|\ll e^{R-Q}$. Since $q=\fl{e^{b_q}}$, the primes in $S_\ell
 \]
 Consequently
 \[
- \frac{e^{R-P}}{B'P}\le |S|
+ D_0\frac{e^{R-P}}{P^2}\le |S|
  =\sum_{\ell\in\mathcal L}|S_\ell|
  \ll \frac{e^{Q-P}}P\,\frac{e^{R-Q}}P
  =\frac{e^{R-P}}{P^2}.
 \]
-This is impossible as $P=c^nu\to\infty$. The extra factor $1/P$ comes from counting primes in each inverse image, without any assumption of independence.
+Taking $D_0$ larger than the implied constant gives the contradiction. Counting primes in each inverse image supplies the second factor $1/P$.
 \end{proof}
 
 \begin{lemma}\label{phase}
@@ -160,11 +166,11 @@ Under the hypotheses of Lemma~\ref{align} there are integers $s\ge1$ and $k$ wit
 Write $t_j=j\log_c d+\log_c(v/u)$. For $n=\fl{t_j}$ we have $n\to\infty$ and $Q/P=c^{t_j-n}$. If the fractional part lies in $[\epsilon,1-\epsilon]$ for fixed $0<\epsilon<1/2$, then \eqref{middle} holds with $\delta=\min(c^\epsilon-1,c-c^{1-\epsilon})>0$. Hence $\dist(t_j,\Z)\to0$. Choosing a nearest integer $z_j$ to $t_j$, we see that the integers $z_{j+1}-z_j$ tend to $\log_c d$, so that limit is a positive integer $s$. The integers $z_j-sj$ tend to $\log_c(v/u)$, which is therefore an integer $k$ as well.
 \end{proof}
 
-On the set $\{u\in E\cap U:g'(u)\ne0\}$, the function $u\mapsto\log_c(g(u)/u)$ is therefore integer-valued and locally constant by continuity. This conclusion needs only $C^1$ regularity.
+If $g\in C^1(U)$, the mean value theorem gives the bi-Lipschitz condition near every point where $g'$ is nonzero. Thus on $\{u\in E\cap U:g'(u)\ne0\}$ the function $u\mapsto\log_c(g(u)/u)$ is therefore integer-valued and locally constant by continuity. In particular $g(y)=c^k y$ on $E$ near each such point.
 
 \section{From a local exponent to a global map}
 \begin{lemma}\label{unary}
-Let $c$ admit a prime tree, fix $E$ as in Lemma~\ref{paths}, and suppose $d>1$. Let $f\colon (0,\infty)\to\R$ be nonconstant and real analytic.
+Let $E$ be a test set for $c>1$ and suppose $d>1$. Let $f\colon (0,\infty)\to\R$ be nonconstant and real analytic.
 If $f(E)\subseteq W_d$, then $d=c^s$ with $s$ a positive integer and
 $f(u)=\exp(c^ku)$ for all $u>0$ with a fixed integer $k$.
 If $f(L_c)\subseteq W_d$, then $s+k\ge1$.
@@ -181,25 +187,25 @@ Now assume inclusion on $L_c$. The set $L_c$ is nonempty and closed under multip
 
 This last step explains why one needs the entire input set. For the $E$ constructed with the extra level zero in Lemma~\ref{paths}, the map $u\mapsto e^{u/c}$ sends $E$ into $W_c$. Its first test reads the prime label at level zero.
 
-In fact, the branching property of Lemma~\ref{paths} alone gives \emph{no} lower bound on $s+k$. For any integer $a\ge0$ put $E_a=c^{a+1}E\subseteq L_c$. The same property holds on $E_a$ with the same constant. Use level $n+a+1$ on $E$ and multiply each representative by $c^{a+1}$ to obtain \eqref{represent} at level $n$ on $E_a$. Now $u\mapsto\exp(c^{-(a+1)}u)$ sends $E_a$ into $W_c$ since it simply undoes the scaling before exponentiation. Here $s=1$ and $s+k=-a$. By Lemma~\ref{unary} this map fails on $L_c$.
+In fact, the branching property of Lemma~\ref{paths} alone gives \emph{no} lower bound on $s+k$. For any integer $a\ge0$ put $E_a=c^{a+1}E\subseteq L_c$. Then $E_a$ is again a test set. Use level $n+a+1$ on $E$ and multiply each representative by $c^{a+1}$ to obtain \eqref{represent} at level $n$ on $E_a$. Now $u\mapsto\exp(c^{-(a+1)}u)$ sends $E_a$ into $W_c$ since it simply undoes the scaling before exponentiation. Here $s=1$ and $s+k=-a$. By Lemma~\ref{unary} this map fails on $L_c$.
 
-\begin{theorem}[Prime-tree criterion]\label{criterion}
-Let $r\ge1$ be an integer and $c_1,\ldots,c_r,d>1$ be real. If each $c_i$ admits a prime tree, the equivalence of Theorem~\ref{main} holds for every real-analytic $F\colon(1,\infty)^r\to\R$.
+\begin{theorem}[Local rigidity]\label{local}
+Let $c_1,\dots,c_r,d>1$ and let $E_i$ be a test set for $c_i$. Suppose $\Omega\subseteq(1,\infty)^r$ is a connected open set meeting $K=\prod_i\exp(E_i)$. If a nonconstant real-analytic $F$ on $\Omega$ satisfies $F(\Omega\cap K)\subseteq W_d$, then for some $i$ and integers $s\ge1$, $k$,
+\[
+ d=c_i^s,\qquad F(x)=x_i^{c_i^k}\quad(x\in\Omega).
+\]
 \end{theorem}
 \begin{proof}
-Assume the inclusion in Theorem~\ref{main}. Work with $H(u)=F(e^{u_1},\ldots,e^{u_r})$ on $(0,\infty)^r$. Let $E_i$ be the set of Lemma~\ref{paths} for $c_i$. Each $E_i$ is nonempty, so the input product is nonempty. Any two real-analytic functions agreeing on a product $\prod_i E_i$ agree on the positive orthant. Indeed, fix all coordinates but the first, use the one-variable identity theorem and then repeat in each remaining coordinate. This still works after restricting each $E_i$ to a neighborhood of one of its points.
+Choose $z\in\prod_i E_i$ with $\exp z\in\Omega$ and a box $I=\prod_i I_i$ of open intervals about $z$ with $\exp I\subseteq\Omega$. Put $H(u)=F(\exp u)$ and $K_i=E_i\cap I_i$. Each $K_i$ is still a test set, since the representatives in \eqref{represent} eventually lie in $I_i$. Two analytic functions agreeing on $\prod_i K_i$ agree throughout $I$. Indeed, fix all but one coordinate, apply the one-variable identity theorem, then repeat for each remaining coordinate.
 
-If every coordinate slice through every point of $\prod E_i$ is constant, one can change the coordinates one at a time to see that $H$ is constant on that product, hence everywhere. Its value is in $W_d$. Otherwise choose a point $z$ and a coordinate $i$ giving a nonconstant slice. With all other coordinates fixed in their $E_j$, the whole set $L_{c_i}$ is available in that slice. Lemma~\ref{unary} gives $d=c_i^s$ and $H(z_1,\ldots,t,\ldots,z_r)=\exp(c_i^kt)$ with $s+k\ge1$.
+The function $H$ is nonconstant on $I$ by analytic continuation. If every coordinate slice through every point of $\prod_i K_i$ were constant, changing one coordinate at a time would give constancy on this product and hence on $I$. Choose a nonconstant slice in coordinate $i$ through $w\in\prod_i K_i$. The first part of Lemma~\ref{unary} applies on $I_i$ with $K_i$ in place of $E$, since its proof uses only accumulation inside the interval. It gives $d=c_i^s$ and the formula $\exp(c_i^kt)$ for this slice.
 
-For $r=1$ the formula follows on returning to $x=e^t$. Otherwise the slice takes distinct values at $t=1$ and $t=2$. This persists for all nearby choices of the other coordinates. For each such choice in the product of the $E_j$, Lemma~\ref{unary} therefore applies again. Evaluating the slice at $t=z_i$, the exponent index is
+Choose two parameters in $I_i$ at which the slice values differ. They still differ for all nearby choices of the other coordinates. For such choices in $\prod_{j\ne i}K_j$, the same argument gives an exponent index
 \[
- \log_{c_i}\!\left(\frac{\log H(u_1,\ldots,z_i,\ldots,u_r)}{z_i}\right).
+ \log_{c_i}\!\left(\frac{\log H(u_1,\ldots,w_i,\ldots,u_r)}{w_i}\right).
 \]
-By continuity we can restrict the other coordinates to open intervals $V_j$ about $z_j$ so that this expression differs from $k$ by less than $1/2$. It is an integer on $\prod_{j\ne i}(V_j\cap E_j)$, so it equals $k$ there. The resulting slice formula holds for every $t>0$. The product identity argument gives $H(u)=\exp(c_i^ku_i)$ everywhere. Returning to the original coordinates completes the necessity proof. The calculation following Corollary~\ref{mills} proves sufficiency.
+By continuity this differs from $k$ by less than $1/2$ on a smaller box about $w$. Being integral on the restricted product, it equals $k$ there. The product identity argument gives $H(u)=\exp(c_i^ku_i)$ on this box. Analytic continuation on $\Omega$ proves the result.
 \end{proof}
-
-\paragraph{Local domains.}
-Fix the bases of Theorem~\ref{criterion} and sets $E_i$ as in Lemma~\ref{paths}. Let $\Omega\subset(1,\infty)^r$ be a connected open set meeting $\prod_i\exp(E_i)$. If a nonconstant real-analytic $F$ on $\Omega$ sends $\Omega\cap\prod_i W_{c_i}$ into $W_d$, then $d=c_i^s$ and $F(x)=x_i^{c_i^k}$ on $\Omega$ for some $i$ and integers $s\ge1$, $k$. Indeed, take an open box in $\Omega$ about a point of $\Omega\cap\prod_i\exp(E_i)$. Analyticity and connectedness ensure that $F$ is nonconstant on this box. The first part of Lemma~\ref{unary} works on each logarithmic coordinate interval, since every point of $E_i$ in the interval is still an accumulation point. Apply the slice argument in the box, using any two distinct parameters in the chosen interval in place of $1,2$. The resulting identity extends to $\Omega$ by analyticity.
 
 The restriction $s+k\ge1$ can fail locally. For every $x\in W_c$,
 \[
@@ -207,13 +213,12 @@ The restriction $s+k\ge1$ can fail locally. For every $x\in W_c$,
 \]
 since the first output test is the only new one. Thus the cube root sends $W_3\cap(p,p+1)$ into $W_3$ for every prime $p$. For all sufficiently large such $p$ this section is nonempty. By Corollary~\ref{large} we can root a tree at $p$, and Lemma~\ref{paths} gives $x\in W_3\cap[p,p+1)$. The endpoint $p$ fails the first test since $p^3$ is composite.
 
-\paragraph{How much branching is needed?}
-The argument still works with $|S_p|\ge2$ and
-\[
- \frac{|S_p|(\log p)^2}{p^{c-1}}\longrightarrow\infty
- \qquad(p\to\infty,\ p\in G)
-\]
-in place of \eqref{lower}. The path construction still gives \eqref{represent} for every child. Under \eqref{middle}, the two upper estimates in Lemma~\ref{align} would give $|S_p|\ll e^{R-P}/P^2\ll p^{c-1}/(\log p)^2$, since $p\le e^P<p+1$. This contradicts the stated growth as $n\to\infty$. The remaining steps are unchanged.
+\begin{theorem}[Prime-tree criterion]\label{criterion}
+The equivalence in Theorem~\ref{main} holds whenever each input base admits a test set, in particular whenever each admits a weak prime tree.
+\end{theorem}
+\begin{proof}
+The assertion for trees follows from Lemma~\ref{paths}. Since the test sets are nonempty, the product of the input sets is nonempty, so a constant map must take its value in $W_d$. Otherwise Theorem~\ref{local} on the whole orthant gives $F(x)=x_i^{c_i^k}$ and $d=c_i^s$. Fix the other coordinates in their input sets. The resulting slice now passes the tests on all of $W_{c_i}$. The last part of Lemma~\ref{unary} gives $s+k\ge1$. The calculation following Corollary~\ref{mills} proves the converse.
+\end{proof}
 
 \section{Pruning at all depths}\label{extension}
 A bound for exceptional parents in a whole dyadic interval need not control the exceptions among the children of any given parent. We pass from a global bound to a tree by charging each rejected parent to its rejected children.
@@ -225,22 +230,22 @@ For fixed $c>1$, put
 The sets $Q(p)$ are disjoint for distinct positive integers $p$. Given $B>0$, call an integer $p\ge2$ \emph{poor} if $8B\log p\,|Q(p)|<p^{c-1}$.
 
 \begin{theorem}[Weighted pruning]\label{prune}
-Suppose that for some $B>0$ and $0<s<1$,
+Suppose that for some $B>0$ and $0<\sigma<1$,
 \begin{equation}\label{scarce}
- \sum_{\substack{p\in\PP\\p\ {\rm poor}}}p^{-s}<\infty .
+ \sum_{\substack{p\in\PP\\p\ {\rm poor}}}p^{-\sigma}<\infty .
 \end{equation}
 Then $c$ admits a prime tree. In particular it suffices that the number of poor primes in $[Y,2Y)$ be $O(Y^a)$ for some $0\le a<1$.
 \end{theorem}
 \begin{proof}
 Let $D$ be the sum in \eqref{scarce}. Start with $L_0=\varnothing$ and put a prime $p$ in $L_{n+1}$ if $p$ is poor or at least half of $Q(p)$ lies in $L_n$. These sets increase. If $p\in L_{n+1}$ is not poor,
 \[
- \sum_{q\in Q(p)\cap L_n}q^{-s}
- \ \ge\ \frac{p^{c-1}(2p^c)^{-s}}{16B\log p}
- \ \ge\ 2p^{-s}
+ \sum_{q\in Q(p)\cap L_n}q^{-\sigma}
+ \ \ge\ \frac{p^{c-1}(2p^c)^{-\sigma}}{16B\log p}
+ \ \ge\ 2p^{-\sigma}
 \]
-once $p\ge P_0$, since $(c-1)(1-s)>0$. Fix such a threshold, independent of $n$. By disjointness, the weight of $L_{n+1}$ above this threshold is at most $D$ plus half the weight of $L_n$ there. One can first sum over any finite collection of parents, since $q\ge p$. Induction gives the uniform bound $2D$, which passes to $\bigcup_n L_n$.
+once $p\ge P_0$, since $(c-1)(1-\sigma)>0$. Fix such a threshold, independent of $n$. By disjointness, the weight of $L_{n+1}$ above this threshold is at most $D$ plus half the weight of $L_n$ there. One can first sum over any finite collection of parents, since $q\ge p$. Induction gives the uniform bound $2D$, which passes to $\bigcup_n L_n$.
 
-The sum of $p^{-s}$ over all primes diverges. Thus there are arbitrarily large primes outside the union. For each of them the rejected children all lie in a single $L_n$, since $Q(p)$ is finite. More than half the children survive, so their number is at least $p^{c-1}/(16B\log p)$. Increasing $P_0$ makes this at least two. The surviving primes above $P_0$ give Definition~\ref{tree}. For the last assertion take $a<s<1$ and sum the geometric bound $O(2^{j(a-s)})$ on the dyadic blocks.
+The sum of $p^{-\sigma}$ over all primes diverges. Thus there are arbitrarily large primes outside the union. For each of them the rejected children all lie in a single $L_n$, since $Q(p)$ is finite. More than half the children survive, so their number is at least $p^{c-1}/(16B\log p)$. Increasing $P_0$ makes this at least two. The surviving primes above $P_0$ give Definition~\ref{tree}. For the last assertion take $a<\sigma<1$ and sum the geometric bound $O(2^{j(a-\sigma)})$ on the dyadic blocks.
 \end{proof}
 
 \subsection{From a mean square to a prime tree}
@@ -370,7 +375,7 @@ prime children. This tends to infinity, as required.
 
 \subsection{Correspondence with Lean}
 
-The development uses Lean 4.35.0. The definition \code{MillsRigidity.PrimeTree} records Definition~\ref{tree} with \eqref{edge} in logarithms. The declarations \code{PrimeTree.branches}, \code{alignment}, \code{phase}, \code{onTree} and \code{firstLevel} implement the test set, the two counts, the arithmetic progression argument, analytic continuation and the initial-level restriction, respectively. The interval upper bound \code{primeDiameter} follows from a port of the Selberg sieve in \cite{CS} with modulus one. The theorems \code{classification} and \code{productClassification} take the prime tree as input.
+The development uses Lean 4.35.0. The structures \code{PrimeTree} and \code{WeakPrimeTree} use \eqref{edge} in logarithmic coordinates. The declaration \code{WeakPrimeTree.\allowbreak branches} gives the test set of Lemma~\ref{paths}. In the namespace \code{MillsRigidity.WeakBranches}, \code{alignment} and \code{localPhase} give the two counts and their $C^1$ consequence. The interval bound \code{primeDiameter} uses a port of the Selberg sieve in \cite{CS} with modulus one. Theorems~\ref{local} and~\ref{criterion} correspond to \code{WeakBranches.\allowbreak openDomainOnGrid} and \code{WeakBranches.\allowbreak productClassification}. The latter specializes to \code{WeakPrimeTree.\allowbreak productClassification}.
 
 The proof of Theorem~\ref{main} for $c_i\ge3$ is \code{product\_ge\_three}. It has no extra hypothesis. It uses \code{shortCount} for Lemma~\ref{mass} and \code{treeOfCount} for Corollary~\ref{large}. In one variable, \code{millsMaps} classifies the analytic self-maps of $W_3$.
 
@@ -383,12 +388,14 @@ lake env lean checks/Rigidity.lean
 lake env lean checks/PoorCount.lean
 \end{verbatim}
 
-For $c_i\ge3$, \code{MillsCertificate.analytic\_product} expands the definitions in its statement. Its proof is in \code{RigidityReview/Solution.lean}. The \href{https://github.com/ixixi/mills-analytic-rigidity/tree/e095ed4fa39445c3ab73e4965e67dbfd3c7763da}{Lean repository at revision \code{e095ed4}} contains the sources, the manifest fixing mathlib at revision \code{56a0058} and a guide to the checks. To check the proof, run the following commands from the project root.
+For $c_i\ge3$, \code{MillsCertificate.analytic\_product} expands the definitions in its statement. Its proof is in \code{RigidityReview/Solution.lean}. The \href{https://github.com/ixixi/mills-analytic-rigidity/tree/ed9f63c6f79f0f30e0515903e2fb49a5d6172267}{Lean repository at revision \code{ed9f63c}} contains the sources, the manifest fixing mathlib at revision \code{56a0058} and a guide to the checks. To check the proof, run the following commands from the project root.
 \begin{verbatim}
-lake build RigidityReview.Solution
+lake build MillsRigidity RigidityReview.Solution
 lake env lean checks/Verify.lean
+lake env lean checks/Weak.lean
+lake env lean checks/OpenDomain.lean
 \end{verbatim}
-The latter prints the types and axiom dependencies of the main results, including the explicit hypothesis in the extension. The only axioms reported are \code{propext}, \code{Classical.choice} and \code{Quot.sound}. The audit includes \code{Branches.backward\_example} for the examples following Lemma~\ref{unary}. The declarations \code{root\_mem\_iff} and \code{cubeRoot\_local} verify the root test and the nonempty local sections in Section~4. The local analytic observation on open domains and the weaker branching condition in that section are outside the formalization.
+The checks report only \code{propext}, \code{Classical.choice} and \code{Quot.sound}. They cover the examples in Section~4, including \code{WeakBranches.\allowbreak backward\_example} for the shifted test sets and \code{cubeRoot\_openDomain} for the local failure of the first-index restriction.
 
 
 \paragraph{Origin and use of AI.}

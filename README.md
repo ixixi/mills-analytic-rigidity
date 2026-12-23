@@ -8,6 +8,17 @@ The revised paper treats **all real input and output bases greater than one**. T
 
 The [companion Lean project](https://github.com/ixixi/mills-hausdorff-fourier/tree/d5ddffb9edcea7bc2efd469907f56351268f570b) imports the original classification criterion and the arithmetic dependencies. Its `MillsMeasure.product_gt_two` proves the classification without auxiliary hypotheses for all input bases above two. For all input bases above one, `MillsMeasure.product_of_selberg` takes [Cully-Hugill and Dudek, Theorem 1](https://arxiv.org/pdf/2206.00433v2) as an explicit implication. The formal proof supplies its Riemann hypothesis premise. The mean-value theorem itself is external. The companion checks cover Theorem 5.1 (weighted pruning) and Lemma 5.2 (poor parent count).
 
+The local theorem (Theorem 4.2) needs inclusion only on the selected paths inside a connected open domain. It determines the coordinate and power on that entire domain. The cube root on a prime interval shows why the first-index restriction can fail there. Theorem 4.3 recovers this restriction on the full input set. A test set suffices. A weak prime tree provides one under the condition $|S_p|(\log p)^2/p^{c-1}\to\infty$ along the tree.
+
+| Revised result | Lean declaration |
+| --- | --- |
+| Test sets and local bi-Lipschitz alignment | `WeakPrimeTree.branches`, `WeakBranches.alignment` |
+| Local phase for continuously differentiable maps | `WeakBranches.localPhase` |
+| Theorem 4.2 and local example | `WeakBranches.openDomainOnGrid`, `cubeRoot_openDomain` |
+| Theorem 4.3 | `WeakBranches.productClassification`, `WeakPrimeTree.productClassification` |
+
+Run `lake build MillsRigidity`, `lake env lean checks/Weak.lean` and `lake env lean checks/OpenDomain.lean` for these results.
+
 ## First version and Comparator certificate
 
 Lean 4 formalization accompanying the [preprint](https://doi.org/10.5281/zenodo.25547180) by [Yuri Odagiri](https://orcid.org/0009-0001-2250-1784), 23 December 2026.
@@ -38,7 +49,7 @@ Read `RigidityReview/Solution.lean` first. Its statement spells out the indexing
 | Corollary 5.1 for all input bases at least 20/11 | `MillsRigidity.product_ge_twenty_elevenths` | Assumes `MillsRigidity.ExceptionalIntervals` |
 | Lemma 6.1 | `MillsRigidity.shortCount` | No extra hypothesis |
 
-The short-interval estimate in `MillsRigidity/Packing.lean` follows on paper from Järviniemi, [Theorem 3.2, (3.6)](https://arxiv.org/pdf/2212.10965v2#page=11). It remains an explicit argument in the wider Lean theorem. Inspect the type as well as the axiom list. Saito's general construction, the local observations about continuously differentiable maps and analytic maps on open domains, and the remark about weaker branching are outside the formalization.
+The short-interval estimate in `MillsRigidity/Packing.lean` follows on paper from Järviniemi, [Theorem 3.2, (3.6)](https://arxiv.org/pdf/2212.10965v2#page=11). It remains an explicit argument in the wider Lean theorem. Inspect the type as well as the axiom list. Saito's general construction is outside the formalization.
 
 ## Reproduce with Lean 4.35.0
 
