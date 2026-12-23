@@ -27,7 +27,7 @@
 \maketitle
 \vspace{-1.3em}
 \begin{abstract}
-For $c>1$ let $W_c$ be the set of $x>1$ for which $\fl{x^{c^n}}$ is prime at every positive integer $n$. We classify real-analytic functions on $(1,\infty)^r$ that send $\prod_i W_{c_i}$ into $W_d$, for arbitrary real $c_i,d>1$. A nonconstant function has this property precisely when it is $x_i^{c_i^k}$ for one coordinate $i$ and integers $s,k$ with $d=c_i^s$, $s\ge1$ and $s+k\ge1$. Thus the output reads the input levels $sj+k$. For $c=d=3$ the only nonconstant maps are the iterates of cubing, including the identity. On a connected open domain, testing only a product of selected paths still forces the same power law, but the first index $s+k$ can be nonpositive. Two successive prime counts force the levels to align. For bases close to one, we construct a branching tree by weighting rejected parents by $p^{-\sigma}$ with $0<\sigma<1$. This converts a mean-square estimate for primes in short intervals into a uniform lower bound on the number of surviving children. Lean verifies the classification for $c_i>2$ and reduces the full range to the mean-value theorem of Cully-Hugill and Dudek.
+For $c>1$ let $W_c$ be the set of $x>1$ for which $\fl{x^{c^n}}$ is prime at every positive integer $n$. We classify real-analytic functions on $(1,\infty)^r$ that send $\prod_i W_{c_i}$ into $W_d$, for arbitrary real $c_i,d>1$. A nonconstant function has this property precisely when it is $x_i^{c_i^k}$ for one coordinate $i$ and integers $s,k$ with $d=c_i^s$, $s\ge1$ and $s+k\ge1$. Thus the output reads the input levels $sj+k$. For each $c>1$ the nonconstant self-maps are exactly the iterates of $x\mapsto x^c$. On a connected open domain meeting a product of exponentiated path sets of weak prime trees, inclusion on the intersection still forces this form for a nonconstant map, but $s+k$ can be nonpositive. Two successive prime counts force the levels to align. We construct a prime tree for every real $c>1$. For bases close to one, we bound the number of poorly branching parents by a mean square over zeta zeros and weight rejected parents by $p^{-\sigma}$ with $0<\sigma<1$. The classification is formalized in Lean for the full range of bases.
 \end{abstract}
 \section{A classification by levels}
 Write $\PP$ for the set of primes and $\pi(x)=\#\{p\in\PP:p\le x\}$. All logarithms without a subscript are natural. Test indices are positive integers.
@@ -54,16 +54,18 @@ if and only if one of the following holds.
 \end{enumerate}
 \end{theorem}
 
-\begin{corollary}\label{mills}A real-analytic $f\colon(1,\infty)\to\R$ satisfies $f(W_3)\subseteq W_3$ if and only if it is constant with value in $W_3$ or has the form $f(x)=x^{3^k}$ for some integer $k\ge0$.\end{corollary}
-Indeed, $c_1=d=3$ forces $s=1$ and $k\ge0$ in the nonconstant case. More generally, sufficiency in Theorem~\ref{main} follows at once from
+\begin{corollary}\label{mills}
+Let $c>1$ be real. A real-analytic $f\colon(1,\infty)\to\R$ satisfies $f(W_c)\subseteq W_c$ if and only if it is constant with value in $W_c$ or has the form $f(x)=x^{c^k}$ for some integer $k\ge0$.
+\end{corollary}
+Indeed, $c_1=d=c$ forces $s=1$ and $k\ge0$ in the nonconstant case. For $c=3$ these nonconstant maps are precisely the iterates of cubing, including the identity. More generally, sufficiency in Theorem~\ref{main} follows at once from
 \[
   \bigl(x_i^{c_i^k}\bigr)^{d^j}=x_i^{c_i^{sj+k}},\qquad sj+k\ge s+k\ge1.
 \]
-For example, the cube root maps $W_3$ into $W_9$, with indices $2j-1$, but fails as a self-map of $W_3$. Between $W_2$ and $W_3$ in either direction every such map is constant. Neither addition nor multiplication sends all of $W_{c_1}\times W_{c_2}$ into $W_d$. This leaves open what happens at an individual input point.
+The cube root maps $W_3$ into $W_9$, with indices $2j-1$, but fails as a self-map of $W_3$. Between $W_2$ and $W_3$ in either direction every such map is constant. Neither addition nor multiplication sends all of $W_{c_1}\times W_{c_2}$ into $W_d$. This leaves open what happens at an individual input point.
 
 \paragraph{How the proof works.}
 The proof separates two questions. How few inputs suffice to identify a power map, and which powers preserve all the tests? Theorem~\ref{local} identifies the map on a connected open domain from a product of paths through prime trees. For this step the number of children at $p$ need only exceed $p^{c-1}/(\log p)^2$ by a factor tending to infinity. On a small interval around a regular point, an output level lying well inside a gap between successive input levels would require two prime counts. Their product is too small to cover the children of the input interval. This forces the output levels to follow an arithmetic progression of input levels. To determine its first permissible index we return to the entire input set (Theorem~\ref{criterion}).
-For $c$ close to one the interval for a parent $p$ has length of order $p^{c-1}$. Even a small exceptional set could contain all the children of an individual parent. In Section~\ref{extension} we bound the total weight of parents lost at any depth. Theorem~\ref{prune} shows that any fixed power saving in the dyadic count of poor parents suffices. Lemma~\ref{variance} obtains this saving from a mean square. Sections~\ref{extension} and~\ref{formal} also give alternative arithmetic arguments. The last section identifies the estimates used in Lean.
+For $c$ close to one the interval for a parent $p$ has length of order $p^{c-1}$. Even a small exceptional set could contain all the children of an individual parent. In Section~\ref{extension} we bound the total weight of parents lost at any depth. Theorem~\ref{prune} shows that any fixed power saving in the dyadic count of poor parents suffices. For $1<c\le2$, Lemma~\ref{variance} bounds the number of such integers in $[Y,2Y)$ by $O(Y^{2-c}(\log Y)^2)$. Each such integer forces a large value of the same exponential sum on a separate interval. Averaging over translated intervals limits the mean-square loss to two logarithms. Theorem~\ref{alltrees} then supplies the required prime trees for every base. Section~\ref{formal} gives alternative arithmetic arguments and describes the formalization.
 
 \paragraph{Related work.}
 Mills \cite{Mills} established the existence of a point in $W_3$ (see also \cite[(1)]{Mat}). Matom\"aki \cite[Theorem 3 and Corollary 4]{Mat} obtains continuum many constants for exponent ratios at least $2$, in particular for base $2$. Saito \cite[Theorem 1.2 and Lemma 4.1]{Saito} proves full Hausdorff dimension for bounded sequences of successive exponent ratios at least $2$. The branching in that proof already suffices for the classification when all $c_i\ge2$. Saito and Takeda \cite[Theorems 1.2 and 1.3]{ST} prove topological and algebraic independence results under different hypotheses on the ratios. In their topological theorem the ratios after the first are integers at least $2$ and at least $3$ infinitely often. These hypotheses exclude the constant ratio $2$. J\"arviniemi \cite[Theorem 1.3]{Jar} proves existence for every fixed $c\ge20/11$. A preprint of Ashtekar and Kapre \cite[Theorem 1 and Lemma 2]{AK} asserts that $W_c$ is unbounded and has a least element for $c>4/3$. Their construction controls the total number of reachable primes in a band. Such a count can be concentrated among a few parents and by itself gives no uniform lower bound on the number of children of each retained parent.
@@ -248,44 +250,117 @@ once $p\ge P_0$, since $(c-1)(1-\sigma)>0$. Fix such a threshold, independent of
 The sum of $p^{-\sigma}$ over all primes diverges. Thus there are arbitrarily large primes outside the union. For each of them the rejected children all lie in a single $L_n$, since $Q(p)$ is finite. More than half the children survive, so their number is at least $p^{c-1}/(16B\log p)$. Increasing $P_0$ makes this at least two. The surviving primes above $P_0$ give Definition~\ref{tree}. For the last assertion take $a<\sigma<1$ and sum the geometric bound $O(2^{j(a-\sigma)})$ on the dyadic blocks.
 \end{proof}
 
-\subsection{From a mean square to a prime tree}
-Write $\vartheta(x)=\sum_{p\le x}\log p$, the sum being over primes. We use the following explicit form of Selberg's estimate, due to Cully-Hugill and Dudek \cite[Theorem~1]{CD}. For $X\ge10^8$ and $0<\delta\le10^{-8}$,
-\begin{equation}\label{sel}
- \int_1^X \bigl(\vartheta(x+\delta x)-\vartheta(x)-\delta x\bigr)^2\,dx
- <202\delta X^2(\log X)^2 .
-\end{equation}
-We use the theorem with the Riemann hypothesis supplied by \code{riemannHypothesis} in \cite{GRH}. Using relative intervals lets us apply \eqref{sel} directly.
+\subsection{A mean square on a fixed interval}
+For $1<c\le2$ we will count poor parents by a single trigonometric sum over zeta zeros. The interval on which we integrate has bounded length in logarithmic coordinates. To keep the loss to two powers of $\log Y$, we average the endpoints before taking absolute values.
 
-\begin{lemma}\label{variance}
-For $1<c\le2$ and $B=64$, the number of poor integers in $[Y,2Y)$ is $O_c(Y^{2-c}(\log Y)^2)$.
+\begin{lemma}\label{localmass}
+Let $F(t)=\sum_j a_j e^{i\omega_jt}$ be a finite sum with $\omega_j\in\R$ and $a_j\in\mathbb C$. Suppose $\sum_{|\omega_j-y|\le1}|a_j|\le B$ for all $y\in\R$, with $B>0$. For every $L\in\R$,
+\[
+ \int_L^{L+3}|F(t)|^2\,dt\le 10^4 B\sum_j |a_j|.
+\]
+Frequencies may repeat.
 \end{lemma}
 \begin{proof}
-Set $X=8Y^c$, $H=Y^{c-1}/4$ and $\delta=H/X=1/(32Y)$. For large $Y$ these parameters satisfy \eqref{sel}. Each integer $p\in[Y,2Y)$ gives an interval $J_p=(p^c,p^c+H]$ inside $[Y^c,X]$. For $x\in J_p$ we have $H/8\le\delta x\le H$. Also
+For $0\le u\le1$ the interval $[L-1+u,L+3+u]$ covers $[L,L+3]$. Hence the integral is at most
 \[
- p^c+2H+1<(p+1)^c,\qquad p^c+2H\le2p^c,\qquad p^{c-1}\le8H.
+ \int_0^1\int_0^4 |F(L-1+u+v)|^2\,dv\,du.
 \]
-The first inequality follows from $(p+1)^c-p^c\ge cp^{c-1}$ and $H\to\infty$. In particular the $J_p$ are disjoint.
-
-If $\vartheta(x+H)-\vartheta(x)\ge H/16$, all the primes counted belong to $Q(p)$ and their logarithms are at most $4\log p$. This gives $|Q(p)|\ge H/(64\log p)\ge p^{c-1}/(512\log p)$. Thus for a poor parent the increase over $(x,x+\delta x]$ is less than $H/16$. The integrand in \eqref{sel} is then at least $H^2/256$ throughout $J_p$. If $M$ parents are poor,
-\[
- MH^3/256\ \le\ \int_1^X\bigl(\vartheta(x+\delta x)-\vartheta(x)-\delta x\bigr)^2\,dx
- \ \ll_c\ Y^c H(\log Y)^2 .
-\]
-Division gives the result.
+Expand the square. A pair with frequency difference $d$ contributes, apart from its coefficients and a phase, the product of the integrals of $e^{idx}$ over $[0,1]$ and $[0,4]$. Its modulus is at most $64/(k+1)^2$ for $k=\fl{|d|}$, by using the interval lengths for $k=0$ and $2/|d|$ for each integral otherwise. For fixed $j$ the indices in each such bin have total coefficient mass at most $2B$. Summing the row and then multiplying by $|a_j|$ gives the bound, since $\sum_{k\ge0}(k+1)^{-2}\le2$.
 \end{proof}
 
-\begin{proof}[Proof of Theorem~\ref{main}]
-For $1<c\le2$, Lemma~\ref{variance} gives the dyadic bound of Theorem~\ref{prune} with $a=1-(c-1)/2<1$. For $c>2$ we can use every sufficiently large prime. Indeed, Schoenfeld's estimate \cite[Theorem~10]{Schoenfeld} and the prime-power contribution give $\vartheta(t)=t+O(\sqrt t\,(\log t)^2)$, as in \cite{Sch,GRH}. Thus
+\subsection{Counting poor parents}
+\begin{lemma}\label{variance}
+There is an absolute constant $D$ such that for every $1<c\le2$ and all sufficiently large $Y$ depending on $c$, at most $D Y^{2-c}(\log Y)^2$ integers in $[Y,2Y)$ are poor for $B=60$.
+\end{lemma}
+\begin{proof}
+Write $\rho=\tfrac12+i\gamma$ for the nontrivial zeros of $\zeta$, counted with multiplicity, using \code{riemannHypothesis} from \cite{GRH}. Set
+\[
+ L=\log(Y^c),\quad h=\frac1{20Y},\quad T=Y^4,\qquad
+ F(t)=\sum_{|\rho|<T}\left(\frac{e^{\rho h}-1}{\rho h}\right)^3 e^{i\gamma t}.
+\]
+We first show that
+\begin{equation}\label{zeroenergy}
+ \int_L^{L+3}|F(t)|^2\,dt\ll Y(\log Y)^2 .
+\end{equation}
+For $|y|\le4T$ there are $O(\log T)$ zeros with $|\gamma-y|\le1$. Indeed, for the completed entire function $\xi$ at $s=2+iy$ the reflected logarithmic derivative gives
+\[
+ 2\Re\frac{\xi'}{\xi}(s)=
+ \sum_\rho\left(\frac{2-\Re\rho}{|s-\rho|^2}
+               +\frac{1+\Re\rho}{|1-s-\rho|^2}\right).
+\]
+This follows by subtracting the logarithmic derivatives at $s$ and $1-s$ in the Hadamard product, as in \cite{Sidon}. Each nearby zero contributes at least $1/5$. The left side is $O(\log T)$ by the absolutely convergent series for $\zeta'/\zeta$ and the logarithmic derivative estimate for the gamma factor \cite{Sch}.
+
+The coefficient of each occurrence is bounded by $3$ and by $24/(h|\rho|)^3$, by integration of $e^{\rho u}$ over $0\le u\le h$ and by the triangle inequality, respectively. Summing over unit bins in $|\gamma|$ gives total coefficient mass $O(Y\log T)$, since $\sum_{k\ge0}(1+k/Y)^{-3}\ll Y$. The coefficient mass in each interval of radius one is $O(\log T)$. Lemma~\ref{localmass} gives \eqref{zeroenergy}.
+
+\paragraph{A smoothed prime count.}
+Write $\Lambda$ for the von Mangoldt function, $w_+=\max(w,0)$ and $\Delta_h f(w)=f(w+h)-f(w)$. Put
+\[
+ K_{r,h}(w)=\Delta_h^r\!\left(\frac{w_+^{r-1}}{(r-1)!}\right),\qquad
+ U(t)=\sum_{m\ge1}\Lambda(m)K_{3,h}(t-\log m).
+\]
+For integers $r\ge2$, taking $r-1$ differences by integration and one last difference gives
+\begin{equation}\label{kernel}
+ K_{r,h}(w)=\int_{[0,h]^{r-1}}
+ \mathbf 1_{[-h,0)}(w+y_1+\cdots+y_{r-1})\,dy .
+\end{equation}
+Thus $0\le K_{3,h}\le h^2$, with support in $[-3h,0]$. The smoothed explicit formula in \cite{Sidon} gives, for $L\le t\le L+3$,
+\[
+ U(t)=e^t(e^h-1)^3-e^{t/2}h^3F(t)+E(t).
+\]
+The zeros with $|\rho|\ge T$ contribute at most
+\[
+ 8e^{t+3h}T^{-1}\sum_\rho |\rho|^{-2}=o(e^th^3).
+\]
+The series converges by the local count above. The trivial zeros $-2j$, $j\ge1$, contribute $O(e^{-2t}h)$ in total. Indeed, each term has modulus $e^{-2jt}((1-e^{-2jh})/(2j))^3$. Bound one factor by $h$ and the other two by $1/(2j)$. Since $e^{-2t}h/(e^th^3)\le400Y^{2-3c}$, we have $|E(t)|\le e^th^3/4$ for large $Y$, uniformly in $t$.
+
+\paragraph{The cost of a poor parent.}
+Each integer $p\in[Y,2Y)$ gives an interval
+\[
+ I_p=\left(\log(p^c),\log(p^c)+\frac1{64Y}\right]\subset[L,L+3].
+\]
+They are disjoint since $\log(q/p)\ge(q-p)/q$ for $p<q$. For $t\in I_p$ the terms in $U(t)$ lie in
+\[
+ [e^t,e^{t+3h}]\subseteq[p^c,p^c+p^{c-1}/2].
+\]
+Indeed $1/(64Y)+3h\le1/(5Y)$ and $e^{1/(5Y)}\le1+1/(2p)$ for large $Y$. For any prime $q$ in the latter interval, $(p+1)^c-p^c\ge cp^{c-1}$ gives $q+1<(p+1)^c$ for large $p$. Hence $q\in Q(p)$ and $\log q\le3\log p$. If $p$ is poor, the total logarithmic weight of these primes is at most $p^{c-1}/160$. For each $k\ge2$ the interval contains at most one $k$th power, since the gap after $m^k\ge p^c$ is at least $m^{k-1}\ge p^{c/2}\ge p^{c-1}$. Since $k=O(\log p)$, higher prime powers contribute weight $O((\log p)^2)\le p^{c-1}/160$ for large $p$. As $e^th\ge p^{c-1}/20$, we obtain
+\[
+ U(t)\le h^2p^{c-1}/80\le e^th^3/4.
+\]
+Now $e^h-1\ge h$, so the explicit formula forces $|F(t)|^2\ge e^t/4$ throughout $I_p$. Each poor integer therefore contributes at least $Y^c/(256Y)$ to \eqref{zeroenergy}. Division proves the lemma.
+\end{proof}
+
+\begin{theorem}\label{alltrees}
+Every real $c>1$ admits a prime tree in the sense of Definition~\ref{tree}.
+\end{theorem}
+\begin{proof}
+For $1<c\le2$, Lemma~\ref{variance} gives the dyadic bound of Theorem~\ref{prune} with $a=1-(c-1)/2<1$.
+
+For $c>2$ we may use every sufficiently large prime. Write $\vartheta(x)=\sum_{p\le x,\ p\in\PP}\log p$. Schoenfeld's estimate \cite[Theorem~10]{Schoenfeld} and the prime-power contribution give $\vartheta(t)=t+O(\sqrt t\,(\log t)^2)$, as in \cite{Sch,GRH}. Thus
 \[
  \vartheta(p^c+p^{c-1})-\vartheta(p^c)
  =p^{c-1}+O_c(p^{c/2}(\log p)^2)\sim p^{c-1}.
 \]
-Every prime so counted lies in $Q(p)$ for large $p$. This supplies \eqref{lower} and hence a tree. Applying Theorem~\ref{criterion} finishes the proof.
+Every prime so counted lies in $Q(p)$ for large $p$ and contributes at most $2c\log p$. This supplies \eqref{lower} and hence a tree.
 \end{proof}
 
+\begin{proof}[Proof of Theorem~\ref{main}]
+By Theorem~\ref{alltrees} each input base admits a prime tree. Apply Theorem~\ref{criterion} to these trees.
+\end{proof}
+
+\section{Scope and formal verification}\label{formal}
+
+Theorem~\ref{criterion} requires no tree for the output base $d$. The proof tests all representatives at the same output level. It gives no classification of maps that pass infinitely many tests for each input. Analyticity is essential for a conclusion on the whole domain. A nonzero smooth bump supported in $(1,2^{1/c})$ can be added to the identity while leaving every point of $W_c$ fixed.
+
+\subsection{Comparison with short-interval estimates}
+A shorter route to the power saving uses a relative Selberg integral. Cully-Hugill and Dudek \cite[Theorem~1]{CD} give, for $X\ge10^8$ and $0<\delta\le10^{-8}$,
+\begin{equation}\label{sel}
+ \int_1^X \bigl(\vartheta(x+\delta x)-\vartheta(x)-\delta x\bigr)^2\,dx
+ <202\delta X^2(\log X)^2 .
+\end{equation}
+For $1<c\le2$ set $X=8Y^c$, $H=Y^{c-1}/4$, $\delta=H/X$. If $p\in[Y,2Y)$ is poor for $B=64$, then throughout $(p^c,p^c+H]$ we have $H/8\le\delta x\le H$ and $\vartheta(x+\delta x)-\vartheta(x)<H/16$. Indeed, all primes counted belong to $Q(p)$ since $p^c+2H+1<(p+1)^c$ for large $Y$, and each contributes at most $4\log p$. An increase of $H/16$ would give at least $H/(64\log p)\ge p^{c-1}/(512\log p)$ children. These intervals are disjoint, so each poor parent costs at least $H^3/256$ in \eqref{sel}. This gives the same order of magnitude as Lemma~\ref{variance} with a different threshold.
 
 \subsection{An alternative using disjoint exceptional intervals}
-For $20/11\le c<2$ one can avoid \eqref{sel}. We record how J\"arviniemi's exceptional-set estimate yields a tree, since the existence of a single path would not suffice.
+For $20/11\le c<2$ there is also an argument independent of the Riemann hypothesis. We record how J\"arviniemi's exceptional-set estimate yields a tree, since the existence of a single path would not suffice.
 Set $\theta=0.45$ and $\beta=0.19$.
 We use the following consequence of \cite[p.~11, Theorem 3.2, (3.6)]{Jar}. There are constants $d_0,C>0$ and $X_0$ such that, for each real $X\ge X_0$ and each family of pairwise disjoint intervals $[n,n+n^\theta]$ with integer starts $n\in[X,2X]$, at most $CX^\beta$ members satisfy
 \begin{equation}\label{poor}
@@ -306,12 +381,7 @@ Call $p$ good if $I_p$ contains at least $b p^{c-1}/\log p$ primes, with $b=d_0/
 \]
 primes. Hence each bad $p$ supplies an exceptional interval. These witnesses are disjoint even across distinct parents, giving $O_c(Y^{c\beta})$ bad integers in $[Y,2Y]$. As $c\beta<1$, Theorem~\ref{prune} applies with $B=1/(8b)$, since for large $p$ the primes in $I_p$ are precisely $Q(p)$. The threshold $20/11$ comes from fitting a single test interval, which requires $c-1\ge c\theta$.
 
-\section{Scope and formal verification}\label{formal}
-
-Theorem~\ref{criterion} requires no tree for the output base $d$. The proof tests all representatives at the same output level. It gives no classification of maps that pass infinitely many tests for each input. Analyticity is essential for a conclusion on the whole domain. A nonzero smooth bump supported in $(1,2^{1/c})$ can be added to the identity while leaving every point of $W_c$ fixed.
-
-\subsection{An alternative supply of primes for the formal proof}
-
+\subsection{A direct count for large bases}
 For $c\ge3$ we can also dispense with the square-root error estimate. The Lean proof obtains its own short-interval bound. We detail the normalization and the constant, since the underlying existence proof of \cite{MillsLean} only needs a single prime.
 
 \begin{lemma}\label{mass}
@@ -322,16 +392,7 @@ Use the smoothed explicit formula of Ortega's Lean library \cite{Sidon} with the
 \[
  h=\kappa x^{-1/3},\qquad t=\log x-128h,\qquad T=x^{17/50},\qquad A=xh^{128}.
 \]
-Write $\Lambda$ for the von Mangoldt function, $\Delta_h f(w)=f(w+h)-f(w)$ and $w_+=\max(w,0)$. With the normalization of \cite{Sidon} set
-\[
- K_{128,h}(w)=\Delta_h^{128}\!\left(\frac{w_+^{127}}{127!}\right),
- \qquad U=\sum_{1\le n\le x}\Lambda(n)K_{128,h}(t-\log n).
-\]
-Taking $127$ differences by successive integration and then one last difference gives
-\[
- K_{128,h}(w)=\int_{[0,h]^{127}}
- \mathbf 1_{[-h,0)}(w+y_1+\cdots+y_{127})\,dy.
-\]
+Use $U=\sum_{1\le n\le x}\Lambda(n)K_{128,h}(t-\log n)$ with the kernel in \eqref{kernel}.
 Thus $0\le K_{128,h}\le h^{127}$ and only $t\le\log n\le t+128h$ can contribute to $U$. The library indexes this primitive by $126$, since \code{smoothedMangoldtTerm} at index $j$ uses the power $j+1$. The estimate \code{smoothed\_detector\_lower\_estimate} of \cite{Sidon}, with parameter $126$ and $t\ge0$, gives
 \[
  e^t(e^h-1)^{128}
@@ -375,20 +436,22 @@ prime children. This tends to infinity, as required.
 
 \subsection{Correspondence with Lean}
 
-The development uses Lean 4.35.0. The structures \code{PrimeTree} and \code{WeakPrimeTree} use \eqref{edge} in logarithmic coordinates. The declaration \code{WeakPrimeTree.\allowbreak branches} gives the test set of Lemma~\ref{paths}. In the namespace \code{MillsRigidity.WeakBranches}, \code{alignment} and \code{localPhase} give the two counts and their $C^1$ consequence. The interval bound \code{primeDiameter} uses a port of the Selberg sieve in \cite{CS} with modulus one. Theorems~\ref{local} and~\ref{criterion} correspond to \code{WeakBranches.\allowbreak openDomainOnGrid} and \code{WeakBranches.\allowbreak productClassification}. The latter specializes to \code{WeakPrimeTree.\allowbreak productClassification}.
+The full classification is formalized in Lean 4.35.0. The \href{https://github.com/ixixi/mills-hausdorff-fourier/tree/75659b75c082051f2198cd6c072d3022db7c0d38/MillsMeasure}{companion development at revision \code{75659b7}} uses the arithmetic libraries \cite{GRH,Sch,Sidon}. In the namespace \code{MillsMeasure}, Theorem~\ref{main} is \code{product\_gt\_one} and Corollary~\ref{mills} is \code{selfMaps\_gt\_one}. Both require only the stated inequalities on the bases and real analyticity.
 
-The proof of Theorem~\ref{main} for $c_i\ge3$ is \code{product\_ge\_three}. It has no extra hypothesis. It uses \code{shortCount} for Lemma~\ref{mass} and \code{treeOfCount} for Corollary~\ref{large}. In one variable, \code{millsMaps} classifies the analytic self-maps of $W_3$.
+The proof of Theorem~\ref{alltrees} is \code{primeTree\_gt\_one}. For $1<c\le2$ it uses the exceptional count of Lemma~\ref{variance} with the same constant for every base in this range. The declaration \code{integer\_parents} obtains this count using \code{riemannHypothesis} from \cite{GRH}. For $2<c<3$ the proof uses the square-root estimate. For $c\ge3$ it uses the direct count of Corollary~\ref{large}.
 
-The companion \href{https://github.com/ixixi/mills-hausdorff-fourier/tree/d5ddffb9edcea7bc2efd469907f56351268f570b/MillsMeasure}{Lean sources for Section~\ref{extension}} share the pinned arithmetic dependencies of \cite{GRH,Sch}. In the namespace \code{MillsMeasure.Prune}, \code{tree} and \code{FewPoor.scarce} prove Theorem~\ref{prune}. The lemma \code{variance\_lower} handles disjoint intervals. Next, \code{shortVariance\_\allowbreak of\_relative} specializes \eqref{sel} at $X=8Y^c$, $\delta=1/(32Y)$. The theorem \code{fewPoor\_of\_variance} absorbs the logarithms. In the module \code{MillsMeasure.Rigidity}, the theorem \code{product\_gt\_two} has no additional hypothesis. For $2<c\le3$ it uses the square-root error. The proof for larger $c$ uses Corollary~\ref{large}.
-
-The full classification \code{product\_of\_selberg} takes one input, the implication from the Riemann hypothesis to \eqref{sel} in \cite[Theorem~1]{CD}. The formal proof supplies the premise from \cite{GRH}. The alternative \code{product\_ge\_twenty\_elevenths} in the original library takes \code{ExceptionalIntervals} from \cite[Theorem~3.2]{Jar} throughout $20/11\le c<3$. Neither cited implication has been formalized here. To verify the companion results, including the count \code{poor\_count} in Lemma~\ref{variance}, run
+In the namespace \code{MillsMeasure.Prune}, \code{tree} and \code{FewPoor.scarce} prove Theorem~\ref{prune}. The proof of Lemma~\ref{localmass} is \code{frequency\_sharp}. The local and total mass bounds in \eqref{zeroenergy} are \code{zero\_local} and \code{low\_weight}. The declaration \code{spectral\_poor\_count} combines the smoothed explicit formula with the count of disjoint intervals. To check these results, run
 \begin{verbatim}
 lake build MillsMeasure.Rigidity MillsMeasure.PoorCount
 lake env lean checks/Rigidity.lean
 lake env lean checks/PoorCount.lean
 \end{verbatim}
 
-For $c_i\ge3$, \code{MillsCertificate.analytic\_product} expands the definitions in its statement. Its proof is in \code{RigidityReview/Solution.lean}. The \href{https://github.com/ixixi/mills-analytic-rigidity/tree/ed9f63c6f79f0f30e0515903e2fb49a5d6172267}{Lean repository at revision \code{ed9f63c}} contains the sources, the manifest fixing mathlib at revision \code{56a0058} and a guide to the checks. To check the proof, run the following commands from the project root.
+The \href{https://github.com/ixixi/mills-analytic-rigidity/tree/ed9f63c6f79f0f30e0515903e2fb49a5d6172267}{rigidity library at revision \code{ed9f63c}} uses mathlib revision \code{56a0058}. Its structures \code{PrimeTree} and \code{WeakPrimeTree} use \eqref{edge} in logarithmic coordinates. For the paths of Lemma~\ref{paths}, see \code{WeakPrimeTree.\allowbreak branches}. In \code{MillsRigidity.\allowbreak WeakBranches}, \code{alignment} and \code{localPhase} give the two prime counts and their $C^1$ consequence. The interval bound \code{primeDiameter} uses a port of the Selberg sieve in \cite{CS} with modulus one. Theorems~\ref{local} and~\ref{criterion} correspond to \code{openDomainOnGrid} and \code{productClassification} in the same namespace.
+
+Two other proofs use external inputs. The companion proof \code{product\_of\_selberg} takes the implication from the Riemann hypothesis to \eqref{sel} in \cite[Theorem~1]{CD}. In the rigidity library, \code{product\_ge\_twenty\_elevenths} takes \code{ExceptionalIntervals} from \cite[Theorem~3.2]{Jar}. Neither input is needed for \code{product\_gt\_one}.
+
+For $c_i\ge3$ the separate proof \code{product\_ge\_three} uses \code{shortCount} and \code{treeOfCount} for Lemma~\ref{mass} and Corollary~\ref{large}. The statement of \code{MillsCertificate.analytic\_product} in \code{RigidityReview/Solution.lean} expands the definitions in this case. To check the rigidity library, run
 \begin{verbatim}
 lake build MillsRigidity RigidityReview.Solution
 lake env lean checks/Verify.lean
@@ -399,7 +462,7 @@ The checks report only \code{propext}, \code{Classical.choice} and \code{Quot.so
 
 
 \paragraph{Origin and use of AI.}
-This problem arose when the author asked AI systems to try to prove that every Mills number is irrational. The present result concerns maps preserving sets of prime-representing constants and leaves the irrationality question open. The author directed the investigation. OpenAI Codex (GPT-6) developed the argument from a supplied proof proposal, searched the literature, wrote and tested the Lean formalization, and drafted the paper. Comments from Claude Code (Opus 5.5) and Gemini informed revisions. Suggestions from GPT and Claude to prune at finite depth and use a Selberg integral motivated Section~\ref{extension}. Codex developed the weighted argument and its Lean formalization. The author has checked and understood parts of the work.
+This problem arose when the author asked AI systems to try to prove that every Mills number is irrational. The present result concerns maps preserving sets of prime-representing constants and leaves the irrationality question open. The author directed the investigation. OpenAI Codex (GPT-6) developed the argument from a supplied proof proposal, searched the literature, wrote and tested the Lean formalization, and drafted the paper. Comments from Claude Code (Opus 5.5) and Gemini informed revisions. Suggestions from GPT and Claude to prune at finite depth and use a Selberg integral motivated Section~\ref{extension}. Codex developed the weighted pruning argument, the direct estimate using zeta zeros and their Lean formalizations. The author has checked and understood parts of the work.
 
 \begin{thebibliography}{10}
 \small\setlength{\itemsep}{3pt}\raggedright
@@ -423,7 +486,7 @@ This problem arose when the author asked AI systems to try to prove that every M
 \bibitem{MillsLean} S. Niedzielski, \emph{Unconditional Mills' theorem and existence of Mills' constant}, Lean source,
 \href{https://github.com/ChironTheCentaur/rh-lab-mills/blob/36de9012904ae207add5febbd9c120a1a64f20f5/MillsUncond/PrimeIntervalScaled.lean}{PrimeIntervalScaled, revision 36de901}.
 \bibitem{Sidon} T. Ortega, \emph{Extremal Sidon sets}, Lean source,
-\href{https://github.com/TomasOrtega/Sidon/tree/735de6d7c67b81a28b1e07e3f2661dbc17bb89d6/Sidon/NumberTheory}{NumberTheory, revision 735de6d}. See BSplineKernel, SmoothedMangoldt, SmoothedDetectorEstimate, ZetaDensity, ZetaZeroFree and ZetaZeroWeight. The repository originated with a formalization of M. Ortega and S. Prendiville, \emph{Extremal Sidon sets are Fourier uniform, with applications to partition regularity}, \href{https://doi.org/10.5802/jtnb.1239}{J. Th\'eor. Nombres Bordeaux 35 (2023), 115--134}.
+\href{https://github.com/TomasOrtega/Sidon/tree/735de6d7c67b81a28b1e07e3f2661dbc17bb89d6/Sidon/NumberTheory}{NumberTheory, revision 735de6d}. See BSplineKernel, SmoothedMangoldt, SmoothedExplicitFormula, SmoothedDetectorEstimate, ZetaDensity, ZetaZeroFree, ZetaZeroWeight and the adaptation of D. Sanftenberg's RiemannGaussian in RiemannXiGlobalLogDerivative. The repository originated with a formalization of M. Ortega and S. Prendiville, \emph{Extremal Sidon sets are Fourier uniform, with applications to partition regularity}, \href{https://doi.org/10.5802/jtnb.1239}{J. Th\'eor. Nombres Bordeaux 35 (2023), 115--134}.
 \bibitem{Saito} K. Saito, \emph{Prime-representing functions and Hausdorff dimension},
 \arx{2102.04038v1}.
 \bibitem{ST} K. Saito and W. Takeda,
@@ -438,6 +501,8 @@ See \code{src/Main.lean}, theorem \code{riemannHypothesis}.
 Lean development \emph{SchoenfeldRH}, revision
 \href{https://github.com/AndrewVSutherland/schoenfeld-rh-lean/tree/0e52d7b1a83fb548f6395546828a923a2e3d9627}{\code{0e52d7b1}}, 26 November 2026.
 See \code{SchoenfeldRH/Main.lean}, theorem
-\code{schoenfeldBoundStrict\_of\_riemannHypothesis}.
+\code{schoenfeldBoundStrict\_of\_riemannHypothesis}, and R. Sneiderman's
+\href{https://github.com/AndrewVSutherland/schoenfeld-rh-lean/blob/0e52d7b1a83fb548f6395546828a923a2e3d9627/PrimeNumberTheoremAnd/Mathlib/Analysis/SpecialFunctions/Gamma/DigammaSeries.lean}{DigammaSeries}, theorem
+\code{Complex.exists\_norm\_digamma\_div\_two\_le\_log}.
 \end{thebibliography}
 \end{document}
