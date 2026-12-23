@@ -1,6 +1,14 @@
 # Analytic rigidity of sets of prime-representing constants
 
-[Preprint (PDF)](paper/main.pdf) · [LaTeX source](paper/main.tex)
+[Revised preprint](paper/revised.pdf) · [Revised TeX](paper/revised.tex) · [First version](paper/main.pdf) · [Original TeX](paper/main.tex)
+
+## Revised classification
+
+The revised paper treats **all real input and output bases greater than one**. The two alternatives below are unchanged. Section 5 proves a weighted pruning theorem. Any fixed power saving on the number of poor parents in a dyadic interval is sufficient. The mean-square argument gives $O_c(Y^{2-c}(\log Y)^2)$ such parents for $1<c\le2$.
+
+The [companion Lean project](https://github.com/ixixi/mills-hausdorff-fourier/tree/d5ddffb9edcea7bc2efd469907f56351268f570b) imports the original classification criterion and the arithmetic dependencies. Its `MillsMeasure.product_gt_two` proves the classification without auxiliary hypotheses for all input bases above two. For all input bases above one, `MillsMeasure.product_of_selberg` takes [Cully-Hugill and Dudek, Theorem 1](https://arxiv.org/pdf/2206.00433v2) as an explicit implication. The formal proof supplies its Riemann hypothesis premise. The mean-value theorem itself is external. The companion checks cover Theorem 5.1 (weighted pruning) and Lemma 5.2 (poor parent count).
+
+## First version and Comparator certificate
 
 Lean 4 formalization accompanying the [preprint](https://doi.org/10.5281/zenodo.25547180) by [Yuri Odagiri](https://orcid.org/0009-0001-2250-1784), 23 December 2026.
 
@@ -15,7 +23,7 @@ For $c=d=3$ the nonconstant maps are exactly the iterates of cubing, including t
 
 This gives a rigidity question for prime-representing constants beyond the existence and dimension problems. The proof uses neither surjectivity nor any hypothesis on the distribution of a randomly chosen input. Priority has not been established.
 
-## What to check
+## What to check in the first version
 
 Read `RigidityReview/Solution.lean` first. Its statement spells out the indexing, the domain and the two alternatives. The main comparison is for real input bases at least three. The output base may be any real number greater than one.
 
