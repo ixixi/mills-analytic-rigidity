@@ -1,18 +1,22 @@
-# Analytic rigidity of sets of prime-representing constants
+# Analytic rigidity and dimension of sets of prime-representing constants
 
 [Revised preprint](paper/revised.pdf) · [Revised TeX](paper/revised.tex) · [First version](paper/main.pdf) · [Original TeX](paper/main.tex)
 
-## Revised classification
+## Revised classification and dimension
 
 The revised paper classifies analytic maps for **all real input and output bases greater than one**. In particular, for every $c>1$ the nonconstant analytic self-maps of $W_c$ are exactly the iterates of $x\mapsto x^c$, including the identity.
 
-The [companion Lean project](https://github.com/ixixi/mills-hausdorff-fourier/tree/75659b75c082051f2198cd6c072d3022db7c0d38) imports the classification criterion and the arithmetic dependencies. Its [all-base theorems](https://github.com/ixixi/mills-hausdorff-fourier/blob/75659b75c082051f2198cd6c072d3022db7c0d38/MillsMeasure/Rigidity.lean) take no additional arithmetic hypothesis. The proof uses the smoothed explicit formula and the pinned proof of the Riemann hypothesis to count poor parents at $1<c\le2$. The exceptional count is at most $D Y^{2-c}(\log Y)^2$ for all sufficiently large $Y$ depending on $c$, with an absolute $D$. The Cully-Hugill–Dudek estimate and Järviniemi's exceptional-interval bound enter only the alternative arguments of Section 6.
+For every $c>1$, $W_c$ has Hausdorff dimension one. This holds even with prescribed first prime $p$, with at most $O(Y^{2-c}(\log Y)^2)$ exceptional primes in $[Y,2Y)$ for $1<c\le2$. For $c>2$ there are only finitely many exceptional primes.
+
+The [companion Lean project](https://github.com/ixixi/mills-hausdorff-fourier/tree/683681817e9859639f19263d264d1f21d6c4a042) imports the classification criterion and the arithmetic dependencies. Its [all-base theorems](https://github.com/ixixi/mills-hausdorff-fourier/blob/683681817e9859639f19263d264d1f21d6c4a042/MillsMeasure/Rigidity.lean) take no additional arithmetic hypothesis. The proof uses the smoothed explicit formula and the pinned proof of the Riemann hypothesis to count poor parents at $1<c\le2$. The exceptional count is at most $D Y^{2-c}(\log Y)^2$ for all sufficiently large $Y$ depending on $c$, with an absolute $D$. The Cully-Hugill–Dudek estimate and Järviniemi's exceptional-interval bound enter only the alternative arguments of Section 7.
 
 The local theorem (Theorem 4.2) needs inclusion only on the selected paths inside a connected open domain. It determines the coordinate and power on that entire domain. The cube root on a prime interval shows why the first-index restriction can fail there. Theorem 4.3 recovers this restriction on the full input set. A test set suffices. A weak prime tree provides one under the condition $|S_p|(\log p)^2/p^{c-1}\to\infty$ along the tree.
 
 | Revised result | Lean declaration |
 | --- | --- |
 | Theorem 1.1 and Corollary 1.2 | `MillsMeasure.product_gt_one`, `MillsMeasure.selfMaps_gt_one` |
+| [Theorem 1.3, dimension and exceptional primes](https://github.com/ixixi/mills-hausdorff-fourier/blob/683681817e9859639f19263d264d1f21d6c4a042/MillsMeasure/AllBases.lean) | `MillsMeasure.dimension_all`, `dimension_exceptions`, `dimension_tail` |
+| Lemmas 6.1 and 6.2 | `MillsMeasure.Prune.tree_with_error`, `retained_count`, `MillsMeasure.firstPrimeSection_dim` |
 | Test sets and local bi-Lipschitz alignment | `WeakPrimeTree.branches`, `WeakBranches.alignment` |
 | Local phase for continuously differentiable maps | `WeakBranches.localPhase` |
 | Theorem 4.2 and local example | `WeakBranches.openDomainOnGrid`, `cubeRoot_openDomain` |
@@ -22,7 +26,9 @@ The local theorem (Theorem 4.2) needs inclusion only on the selected paths insid
 | Lemma 5.3, exceptional integer parents | `MillsMeasure.integer_parents` |
 | Theorem 5.4, prime trees at all bases | `MillsMeasure.primeTree_gt_one` |
 
-Run `lake build MillsRigidity`, `lake env lean checks/Weak.lean` and `lake env lean checks/OpenDomain.lean` for the local and test-set arguments. For the all-base results, run `lake build MillsMeasure.Rigidity MillsMeasure.PoorCount`, `lake env lean checks/Rigidity.lean` and `lake env lean checks/PoorCount.lean` in the pinned companion project.
+Run `lake build MillsRigidity`, `lake env lean checks/Weak.lean` and `lake env lean checks/OpenDomain.lean` for the local and test-set arguments. For the all-base results, run `lake build MillsMeasure.AllBases MillsMeasure.PoorCount`, `lake env lean checks/Rigidity.lean` and `lake env lean checks/PoorCount.lean` in the pinned companion project.
+
+For the revised paper use [MillsReview/Challenge.lean](https://github.com/ixixi/mills-hausdorff-fourier/blob/683681817e9859639f19263d264d1f21d6c4a042/MillsReview/Challenge.lean). The classification for all bases above one and the dimension theorem share a Comparator configuration with the Fourier paper. The certificate below is retained for the first version.
 
 ## First version and Comparator certificate
 
