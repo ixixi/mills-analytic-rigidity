@@ -93,3 +93,5 @@ OpenAI Codex (GPT-6) developed the Lean proofs from a supplied research proposal
 ## Credits and distribution
 
 See `third_party/README.md` for the adapted sieve and detector sources. The original notices and Apache 2.0 terms are included. The Lean project is distributed under the [Apache License 2.0](LICENSE). The separate preprint is available under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/).
+
+The [second version](https://doi.org/10.5281/zenodo.25584571) and its TeX source are licensed under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). The original submission metadata describes the earlier result for input bases at least three.

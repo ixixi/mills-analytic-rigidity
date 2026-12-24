@@ -21,7 +21,7 @@
 \title{\bfseries Analytic rigidity and dimension of\\sets of prime-representing constants}
 \author{\href{https://orcid.org/0009-0001-2250-1784}{YURI ODAGIRI}}
 \date{Revised preprint \enspace$\cdot$\enspace 24 December 2026\\[2pt]
-\small\href{https://doi.org/10.5281/zenodo.25547180}{First version, doi:10.5281/zenodo.25547180}\enspace$\cdot$\enspace
+\small\href{https://doi.org/10.5281/zenodo.25584571}{doi:10.5281/zenodo.25584571}\enspace$\cdot$\enspace\href{https://doi.org/10.5281/zenodo.25547180}{First version}\enspace$\cdot$\enspace
 \href{https://creativecommons.org/licenses/by/4.0/}{CC BY 4.0}}
 \begin{document}
 \maketitle
@@ -512,7 +512,7 @@ prime children. This tends to infinity, as required.
 
 \subsection{Correspondence with Lean}
 
-The classification and the dimension theorem are formalized in Lean 4.35.0. The \href{https://github.com/ixixi/mills-hausdorff-fourier/tree/683681817e9859639f19263d264d1f21d6c4a042/MillsMeasure}{companion development at revision \code{6836818}} uses the arithmetic libraries \cite{GRH,Sch,Sidon}. In the namespace \code{MillsMeasure}, Theorem~\ref{main} is \code{product\_gt\_one} and Corollary~\ref{mills} is \code{selfMaps\_gt\_one}. Both require only the stated inequalities on the bases and real analyticity.
+The classification and the dimension theorem are formalized in Lean 4.35.0. The \href{https://github.com/ixixi/mills-hausdorff-fourier/tree/683681817e9859639f19263d264d1f21d6c4a042/MillsMeasure}{companion development at revision \code{6836818}} (\href{https://doi.org/10.5281/zenodo.25584558}{doi:10.5281/zenodo.25584558}) uses the arithmetic libraries \cite{GRH,Sch,Sidon}. In the namespace \code{MillsMeasure}, Theorem~\ref{main} is \code{product\_gt\_one} and Corollary~\ref{mills} is \code{selfMaps\_gt\_one}. Both require only the stated inequalities on the bases and real analyticity.
 
 In the companion project's \code{MillsReview} directory, \code{Challenge.lean} states Theorems~\ref{main} and~\ref{dimension} in mathlib notation. The file \code{Solution.lean} proves both statements independently of this file.
 
@@ -527,7 +527,7 @@ lake env lean checks/Rigidity.lean
 lake env lean checks/PoorCount.lean
 \end{verbatim}
 
-The \href{https://github.com/ixixi/mills-analytic-rigidity/tree/paper-20261224-rc1}{rigidity library} uses mathlib revision \code{56a0058}. It expresses \eqref{edge} in logarithmic coordinates for both kinds of prime trees. For Lemma~\ref{paths} see \code{WeakPrimeTree.branches}. The interval bound \code{primeDiameter} uses a port of the Selberg sieve in \cite{CS} with modulus one.
+The \href{https://github.com/ixixi/mills-analytic-rigidity/tree/paper-20261224}{rigidity library} uses mathlib revision \code{56a0058}. It expresses \eqref{edge} in logarithmic coordinates for both kinds of prime trees. For Lemma~\ref{paths} see \code{WeakPrimeTree.branches}. The interval bound \code{primeDiameter} uses a port of the Selberg sieve in \cite{CS} with modulus one.
 
 Four results belong to the namespace \code{MillsRigidity.WeakBranches}. The two prime counts and their $C^1$ consequence are \code{alignment} and \code{localPhase}. Theorems~\ref{local} and~\ref{criterion} are \code{openDomainOnGrid} and \code{productClassification}.
 
