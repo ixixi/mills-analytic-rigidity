@@ -1,16 +1,35 @@
 # Analytic rigidity and dimension of sets of prime-representing constants
 
-[Revised preprint](paper/revised.pdf) · [Revised TeX](paper/revised.tex) · [First version](paper/main.pdf) · [Original TeX](paper/main.tex)
+[Revised paper (PDF)](paper/revised.pdf) · [Revised TeX](paper/revised.tex) · [First version (PDF)](paper/main.pdf) · [Original TeX](paper/main.tex)
 
-## Revised classification and dimension
+Suppose $x>1$ passes every primality test in the sequence
 
-The revised paper classifies analytic maps for **all real input and output bases greater than one**. In particular, for every $c>1$ the nonconstant analytic self-maps of $W_c$ are exactly the iterates of $x\mapsto x^c$, including the identity.
+$$
+\lfloor x^3\rfloor,\qquad \lfloor x^9\rfloor,\qquad
+\lfloor x^{27}\rfloor,\qquad \ldots
+$$
 
-For every $c>1$, $W_c$ has Hausdorff dimension one. This holds even with prescribed first prime $p$, with at most $O(Y^{2-c}(\log Y)^2)$ exceptional primes in $[Y,2Y)$ for $1<c\le2$. For $c>2$ there are only finitely many exceptional primes.
+Cubing $x$ simply drops the first test. Can a nonconstant real-analytic function on $(1,\infty)$ preserve this property for every such $x$ in any other way? **Only the identity and the iterates of cubing work.**
 
-The [companion Lean project](https://github.com/ixixi/mills-hausdorff-fourier/tree/683681817e9859639f19263d264d1f21d6c4a042) imports the classification criterion and the arithmetic dependencies. Its [all-base theorems](https://github.com/ixixi/mills-hausdorff-fourier/blob/683681817e9859639f19263d264d1f21d6c4a042/MillsMeasure/Rigidity.lean) take no additional arithmetic hypothesis. The proof uses the smoothed explicit formula and the pinned proof of the Riemann hypothesis to count poor parents at $1<c\le2$. The exceptional count is at most $D Y^{2-c}(\log Y)^2$ for all sufficiently large $Y$ depending on $c$, with an absolute $D$. The Cully-Hugill–Dudek estimate and Järviniemi's exceptional-interval bound enter only the alternative arguments of Section 7.
+## Which operations preserve the prime tests?
 
-The local theorem (Theorem 4.2) needs inclusion only on the selected paths inside a connected open domain. It determines the coordinate and power on that entire domain. The cube root on a prime interval shows why the first-index restriction can fail there. Theorem 4.3 recovers this restriction on the full input set. A test set suffices. A weak prime tree provides one under the condition $|S_p|(\log p)^2/p^{c-1}\to\infty$ along the tree.
+For each real $c>1$, let $W_c$ consist of the $x>1$ for which $\lfloor x^{c^n}\rfloor$ is prime for every integer $n\ge1$. Theorem 1.1 of the revised paper allows any integer $r\ge1$ and any real bases $c_1,\ldots,c_r,d>1$. A real-analytic $F$ on $(1,\infty)^r$ sends $\prod_i W_{c_i}$ into $W_d$ exactly when it is constant with value in $W_d$ or has the following form on the entire box for one coordinate $i$ and integers $s,k$,
+
+$$
+F(x)=x_i^{c_i^k},\qquad d=c_i^s,\qquad s\ge1,\quad s+k\ge1.
+$$
+
+Thus even with several inputs, every nonconstant solution reads just one sequence of prime labels, at indices $sj+k$. For example, **the cube root maps $W_3$ into $W_9$** by taking indices $1,3,5,\ldots$. It fails as a self-map of $W_3$. For any $c>1$, the nonconstant analytic self-maps are precisely the iterates of $x\mapsto x^c$, including the identity. The paper leaves open whether every Mills number is irrational.
+
+## How many inputs survive a prescribed first prime?
+
+Theorem 1.3 gives $\dim_H W_c=1$ for every $c>1$. Prescribe $\lfloor x^c\rfloor=p$ as well. At $c=2$, at most $O((\log Y)^2)$ primes in $[Y,2Y)$ can give a section of dimension below one. For $1<c\le2$ the bound is $O(Y^{2-c}(\log Y)^2)$ with an absolute constant for all sufficiently large $Y$ depending on $c$. For $c>2$ there are only finitely many exceptional primes.
+
+## Verification of the revised paper
+
+The [companion Lean project](https://github.com/ixixi/mills-hausdorff-fourier/tree/683681817e9859639f19263d264d1f21d6c4a042) imports the classification criterion and the arithmetic dependencies. Its [all-base theorems](https://github.com/ixixi/mills-hausdorff-fourier/blob/683681817e9859639f19263d264d1f21d6c4a042/MillsMeasure/Rigidity.lean) take no additional arithmetic hypothesis. The proof uses the smoothed explicit formula and the pinned proof of the Riemann hypothesis to count poor parents at $1<c\le2$. The Cully-Hugill–Dudek estimate and Järviniemi's exceptional-interval bound enter only the alternative arguments of Section 7.
+
+The local theorem (Theorem 4.2) needs inclusion only on the selected paths inside a connected open domain. It determines the coordinate and power on that entire domain. The cube root on a prime interval shows why the first-index restriction can fail there. Theorem 4.3 recovers this restriction on the full input set. A weak prime tree provides the required test set under the condition $|S_p|(\log p)^2/p^{c-1}\to\infty$ along the tree.
 
 | Revised result | Lean declaration |
 | --- | --- |
@@ -34,14 +53,9 @@ For the revised paper use [MillsReview/Challenge.lean](https://github.com/ixixi/
 
 Lean 4 formalization accompanying the [preprint](https://doi.org/10.5281/zenodo.25547180) by [Yuri Odagiri](https://orcid.org/0009-0001-2250-1784), 23 December 2026.
 
-For a real base $c>1$, write $W_c$ for the set of real $x>1$ for which $\lfloor x^{c^n}\rfloor$ is prime for every positive integer $n$. We ask which real-analytic operations preserve these tests for every input.
+The first paper states Theorem 1.1 for input bases $c_i\ge2$ and extends it to $c_i\ge20/11$ in Corollary 5.1. **The first Comparator certificate covers $c_i\ge3$**, with any real output base $d>1$. The earlier Lean argument down to $20/11$ takes a short-interval estimate as a hypothesis. The revised all-base proof above uses a separate argument.
 
-**The result checked by Comparator.** Let $r\ge 1$, let all $c_i\ge 3$, and take any $d>1$. A real-analytic function $F$ on $(1,\infty)^r$ sends $\prod_i W_{c_i}$ into $W_d$ precisely in the following cases.
-
-- The function is constant with value in $W_d$.
-- For a single coordinate $i$ and integers $s,k$ with $s\ge 1$, $s+k\ge 1$ and $d=c_i^s$, one has $F(x)=x_i^{c_i^k}$ on the whole domain.
-
-For $c=d=3$ the nonconstant maps are exactly the iterates of cubing, including the identity. The proof counts the possible prime labels at an output level, then counts the prime input labels in each inverse image. Together these bounds exclude output levels that stay away from both adjacent input levels. Analyticity then fixes the exponent and coordinate. The first permissible index depends on testing the entire input set.
+The proof counts the possible prime labels at an output level, then counts the prime input labels in each inverse image. Together these bounds exclude output levels that stay away from both adjacent input levels. Analyticity then fixes the exponent and coordinate. The first permissible index depends on testing the entire input set.
 
 This gives a rigidity question for prime-representing constants beyond the existence and dimension problems. The proof uses neither surjectivity nor any hypothesis on the distribution of a randomly chosen input. Priority has not been established.
 
@@ -86,7 +100,7 @@ The challenge has one deliberate proof placeholder. Neither the main library nor
 
 ## Provenance
 
-This problem arose during an attempt, directed by Yuri Odagiri, to have AI prove that every Mills number is irrational. The classification here concerns maps preserving the set of such numbers. It does not establish their irrationality.
+This problem arose during an attempt, directed by Yuri Odagiri, to have AI prove that every Mills number is irrational.
 
 OpenAI Codex (GPT-6) developed the Lean proofs from a supplied research proposal, adapted existing libraries, checked the results and drafted the English paper. The manuscript was revised using AI feedback from Claude Code (Opus 5.5) and comments attributed to Gemini. The author has checked and understood part of the work. No independent human peer review is claimed.
 
