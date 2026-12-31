@@ -11,6 +11,8 @@ $$
 
 Cubing $x$ simply drops the first test. Can a nonconstant real-analytic function on $(1,\infty)$ preserve this property for every such $x$ in any other way? **Only the identity and the iterates of cubing work.**
 
+**Lean 4 formalization.** Every theorem, lemma and corollary in the revised paper has a proof here or in the [pinned companion project](https://github.com/ixixi/mills-hausdorff-fourier/tree/683681817e9859639f19263d264d1f21d6c4a042). These proofs assume no unproved external theorem. Their transitive axiom dependencies are limited to `propext`, `Classical.choice` and `Quot.sound`. The [verification guide](#verification-of-the-revised-paper) distinguishes these proofs from two conditional alternatives.
+
 ## Which operations preserve the prime tests?
 
 For each real $c>1$, let $W_c$ consist of the $x>1$ for which $\lfloor x^{c^n}\rfloor$ is prime for every integer $n\ge1$. Theorem 1.1 of the revised paper allows any integer $r\ge1$ and any real bases $c_1,\ldots,c_r,d>1$. A real-analytic $F$ on $(1,\infty)^r$ sends $\prod_i W_{c_i}$ into $W_d$ exactly when it is constant with value in $W_d$ or has the following form on the entire box for one coordinate $i$ and integers $s,k$,
@@ -27,9 +29,11 @@ Theorem 1.3 gives $\dim_H W_c=1$ for every $c>1$. Prescribe $\lfloor x^c\rfloor=
 
 ## Verification of the revised paper
 
-The Lean 4 proofs of the revised classification and dimension results for all real bases above one assume no unproved external theorem. The [companion project](https://github.com/ixixi/mills-hausdorff-fourier/tree/683681817e9859639f19263d264d1f21d6c4a042) imports the classification criterion and the arithmetic proofs. Its [audit](https://github.com/ixixi/mills-hausdorff-fourier/blob/683681817e9859639f19263d264d1f21d6c4a042/checks/Rigidity.lean) reports no axioms beyond the standard three, `propext`, `Classical.choice` and `Quot.sound`.
+The companion project applies the classification criterion from this library to a prime tree constructed for every real base above one. Its [audit](https://github.com/ixixi/mills-hausdorff-fourier/blob/683681817e9859639f19263d264d1f21d6c4a042/checks/Rigidity.lean) checks the resulting classification and dimension theorems.
 
 The [all-base proof](https://github.com/ixixi/mills-hausdorff-fourier/blob/683681817e9859639f19263d264d1f21d6c4a042/MillsMeasure/Rigidity.lean) uses the smoothed explicit formula and the pinned Lean proof of the Riemann hypothesis to count poor parents at $1<c\le2$. The alternative arguments in Section 7 retain explicit hypotheses. The companion theorem `product_of_selberg` assumes the Cully-Hugill–Dudek implication. The earlier [`product_ge_twenty_elevenths` and `from_two_to_three`](MillsRigidity/Extension.lean) assume `ExceptionalIntervals`, the bound from Järviniemi.
+
+For example, Theorem 1.1 forces any real-analytic function on $(1,\infty)$ that maps $W_2$ into $W_3$ to be constant. The companion result `primeTree_gt_one` supplies a tree at base two, exactly the input required by [`two_to_three`](MillsRigidity/Cases.lean). This specialization has no separate unconditional declaration in the rigidity library.
 
 The local theorem (Theorem 4.2) needs inclusion only on the selected paths inside a connected open domain. It determines the coordinate and power on that entire domain. The cube root on a prime interval shows why the first-index restriction can fail there. Theorem 4.3 recovers this restriction on the full input set. A weak prime tree provides the required test set under the condition $|S_p|(\log p)^2/p^{c-1}\to\infty$ along the tree.
 
@@ -37,17 +41,20 @@ The local theorem (Theorem 4.2) needs inclusion only on the selected paths insid
 | --- | --- |
 | Theorem 1.1 and Corollary 1.2 | `MillsMeasure.product_gt_one`, `MillsMeasure.selfMaps_gt_one` |
 | [Theorem 1.3, dimension and exceptional primes](https://github.com/ixixi/mills-hausdorff-fourier/blob/683681817e9859639f19263d264d1f21d6c4a042/MillsMeasure/AllBases.lean) | `MillsMeasure.dimension_all`, `dimension_exceptions`, `dimension_tail` |
-| Lemmas 6.1 and 6.2 | `MillsMeasure.Prune.tree_with_error`, `retained_count`, `MillsMeasure.firstPrimeSection_dim` |
-| Test sets and local bi-Lipschitz alignment | `WeakPrimeTree.branches`, `WeakBranches.alignment` |
+| Lemma 2.2, test sets | `WeakPrimeTree.branches`, `WeakBranches.accumulation`, `PrimeTree.branches` |
+| Lemmas 3.1 and 3.2, alignment and phase | `WeakBranches.alignment`, [`phase`](MillsRigidity/Alignment.lean) |
 | Local phase for continuously differentiable maps | `WeakBranches.localPhase` |
+| Lemma 4.1, one variable | [`WeakBranches.onTree`, `WeakBranches.onLog`](MillsRigidity/WeakBranches.lean) |
 | Theorem 4.2 and local example | `WeakBranches.openDomainOnGrid`, `cubeRoot_openDomain` |
 | Theorem 4.3 | `WeakBranches.productClassification`, `WeakPrimeTree.productClassification` |
 | Theorem 5.1, weighted pruning | `MillsMeasure.Prune.tree`, `MillsMeasure.Prune.FewPoor.scarce` |
 | Lemma 5.2, weighted exponential sums | `MillsMeasure.Prune.frequency_sharp` |
 | Lemma 5.3, exceptional integer parents | `MillsMeasure.integer_parents` |
 | Theorem 5.4, prime trees at all bases | `MillsMeasure.primeTree_gt_one` |
+| Lemmas 6.1 and 6.2 | `MillsMeasure.Prune.tree_with_error`, `retained_count`, `MillsMeasure.firstPrimeSection_dim` |
+| Lemma 7.1 and Corollary 7.2 | [`shortCount`](MillsRigidity/Detector.lean), [`treeOfCount`](MillsRigidity/Blocks.lean) |
 
-Run `lake build MillsRigidity`, `lake env lean checks/Weak.lean` and `lake env lean checks/OpenDomain.lean` for the local and test-set arguments. For the all-base results, run `lake build MillsMeasure.AllBases MillsMeasure.PoorCount`, `lake env lean checks/Rigidity.lean` and `lake env lean checks/PoorCount.lean` in the pinned companion project.
+Run `lake build MillsRigidity`, [`lake env lean checks/Weak.lean`](checks/Weak.lean) and [`lake env lean checks/OpenDomain.lean`](checks/OpenDomain.lean) for the local and test-set arguments. For the all-base results, run `lake build MillsMeasure.AllBases MillsMeasure.PoorCount`, `lake env lean checks/Rigidity.lean` and `lake env lean checks/PoorCount.lean` in the pinned companion project.
 
 For the revised paper use [MillsReview/Challenge.lean](https://github.com/ixixi/mills-hausdorff-fourier/blob/683681817e9859639f19263d264d1f21d6c4a042/MillsReview/Challenge.lean). The classification for all bases above one and the dimension theorem share a Comparator configuration with the Fourier paper. The certificate below is retained for the first version.
 
