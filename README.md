@@ -27,7 +27,9 @@ Theorem 1.3 gives $\dim_H W_c=1$ for every $c>1$. Prescribe $\lfloor x^c\rfloor=
 
 ## Verification of the revised paper
 
-The [companion Lean project](https://github.com/ixixi/mills-hausdorff-fourier/tree/683681817e9859639f19263d264d1f21d6c4a042) imports the classification criterion and the arithmetic dependencies. Its [all-base theorems](https://github.com/ixixi/mills-hausdorff-fourier/blob/683681817e9859639f19263d264d1f21d6c4a042/MillsMeasure/Rigidity.lean) take no additional arithmetic hypothesis. The proof uses the smoothed explicit formula and the pinned proof of the Riemann hypothesis to count poor parents at $1<c\le2$. The Cully-Hugill–Dudek estimate and Järviniemi's exceptional-interval bound enter only the alternative arguments of Section 7.
+The Lean 4 proofs of the revised classification and dimension results for all real bases above one assume no unproved external theorem. The [companion project](https://github.com/ixixi/mills-hausdorff-fourier/tree/683681817e9859639f19263d264d1f21d6c4a042) imports the classification criterion and the arithmetic proofs. Its [audit](https://github.com/ixixi/mills-hausdorff-fourier/blob/683681817e9859639f19263d264d1f21d6c4a042/checks/Rigidity.lean) reports no axioms beyond the standard three, `propext`, `Classical.choice` and `Quot.sound`.
+
+The [all-base proof](https://github.com/ixixi/mills-hausdorff-fourier/blob/683681817e9859639f19263d264d1f21d6c4a042/MillsMeasure/Rigidity.lean) uses the smoothed explicit formula and the pinned Lean proof of the Riemann hypothesis to count poor parents at $1<c\le2$. The alternative arguments in Section 7 retain explicit hypotheses. The companion theorem `product_of_selberg` assumes the Cully-Hugill–Dudek implication. The earlier [`product_ge_twenty_elevenths` and `from_two_to_three`](MillsRigidity/Extension.lean) assume `ExceptionalIntervals`, the bound from Järviniemi.
 
 The local theorem (Theorem 4.2) needs inclusion only on the selected paths inside a connected open domain. It determines the coordinate and power on that entire domain. The cube root on a prime interval shows why the first-index restriction can fail there. Theorem 4.3 recovers this restriction on the full input set. A weak prime tree provides the required test set under the condition $|S_p|(\log p)^2/p^{c-1}\to\infty$ along the tree.
 
@@ -89,7 +91,7 @@ lake env lean checks/Verify.lean > audit.txt
 diff -u checks/axioms.txt audit.txt
 ```
 
-An empty diff confirms that the printed results agree with the reference audit. The expected axioms are `propext`, `Classical.choice` and `Quot.sound`. The optional comparison on a Linux system with bubblewrap uses the separate challenge.
+An empty diff confirms that the printed results agree with the reference audit. The optional comparison on a Linux system with bubblewrap uses the separate challenge.
 
 ```bash
 lake build RigidityReview.Challenge
